@@ -4,6 +4,7 @@ import { ArrowUpRight, X } from 'lucide-react';
 import { navLinks, personalInfo } from '../data/portfolio';
 import { menuOriginCircle, scrollNavigationChange } from '../lib/sceneGeometry';
 import { scrollToSection } from '../lib/navigation';
+import { ThemeToggle } from './ThemeToggle';
 
 const MenuClock = () => {
   const [time, setTime] = useState('');
@@ -182,6 +183,7 @@ export const Navbar = () => {
           <div className="morph-menu-footer">
             <span>De la idea a la interfaz.</span>
             <MenuClock />
+            <ThemeToggle variant="inline" />
             <a href={`mailto:${personalInfo.email}`}><span className="mm-email-text">{personalInfo.email}</span><ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
         </div>

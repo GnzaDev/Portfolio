@@ -26,7 +26,7 @@ export const ScrollToTop: React.FC = () => {
     <button
       ref={buttonRef}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full border border-[var(--border-hover)] text-[var(--text-secondary)] flex items-center justify-center hover:border-[var(--text)] hover:text-[var(--text)] transition-colors"
+      className="max-md:hidden fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full border border-[var(--border-hover)] text-[var(--text-secondary)] flex items-center justify-center hover:border-[var(--text)] hover:text-[var(--text)] transition-colors"
       style={{ opacity: 0, background: 'var(--bg)' }}
       aria-label="Volver arriba"
     >

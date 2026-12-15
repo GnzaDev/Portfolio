@@ -102,7 +102,10 @@
 .theme-control svg { position: absolute; transition: opacity 180ms, rotate 320ms, scale 320ms; }
 .theme-control .theme-icon-hidden { opacity: 0; rotate: -70deg; scale: 0.5; }
 .theme-control .theme-icon-visible { opacity: 1; rotate: 0deg; scale: 1; }
-@media (min-width: 768px) { .theme-control { left: 48px; bottom: 48px; } }
+@media (min-width: 768px) { .theme-control--floating { left: 48px; bottom: 48px; } }
+/* On phones the floating button covered content: the theme lives in the menu instead. */
+@media (max-width: 767px) { .theme-control--floating { display: none; } }
+.theme-control--inline { position: relative; inset: auto; z-index: auto; box-shadow: none; flex: 0 0 auto; }
 @media (prefers-reduced-motion: reduce) { .theme-control:active { scale: 1; } }
 
 /* Animated primary CTA: idle shine invites the click; label rolls and arrow swaps on hover (monochrome). */

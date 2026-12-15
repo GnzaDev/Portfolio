@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Moon, Sun } from 'lucide-react';
 
@@ -6,8 +6,21 @@ type ThemeDocument = Document & {
   startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> };
 };
 
-export const ThemeToggle = () => {
+interface ThemeToggleProps {
+  /** floating: fixed corner button (hidden on mobile). inline: placed inside the menu. */
+  variant?: 'floating' | 'inline';
+}
+
+export const ThemeToggle = ({ variant = 'floating' }: ThemeToggleProps) => {
   const [isLight, setIsLight] = useState(() => document.documentElement.dataset.theme === 'light');
+
+  // Several toggles can exist (corner + menu): keep each in sync with the document theme.
+  useEffect(() => {
+    const root = document.documentElement;
+    const observer = new MutationObserver(() => setIsLight(root.dataset.theme === 'light'));
+    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => observer.disconnect();
+  }, []);
   const [switching, setSwitching] = useState(false);
 
   const handleToggle = async (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -44,7 +57,7 @@ export const ThemeToggle = () => {
   };
 
   return (
-    <button onClick={handleToggle} className="theme-control" aria-label={isLight ? 'Activar tema oscuro' : 'Activar tema claro'} aria-pressed={isLight} aria-disabled={switching} title={isLight ? 'Tema oscuro' : 'Tema claro'}>
+    <button onClick={handleToggle} className={`theme-control theme-control--${variant}`} aria-label={isLight ? 'Activar tema oscuro' : 'Activar tema claro'} aria-pressed={isLight} aria-disabled={switching} title={isLight ? 'Tema oscuro' : 'Tema claro'}>
       <Sun size={20} strokeWidth={1.5} aria-hidden="true" className={isLight ? 'theme-icon-hidden' : 'theme-icon-visible'} />
       <Moon size={20} strokeWidth={1.5} aria-hidden="true" className={isLight ? 'theme-icon-visible' : 'theme-icon-hidden'} />
     </button>
