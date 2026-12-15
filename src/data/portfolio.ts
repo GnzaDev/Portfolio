@@ -3,7 +3,7 @@
 export const personalInfo = {
   name: "GONZALO",
   title: "DESARROLLADOR DE SOFTWARE",
-  subtitle: "Estudiante de Ingeniería en Informática — INACAP",
+  subtitle: "Ingeniero en Informática — INACAP",
   tagline: "Construyendo el futuro, una línea de código a la vez",
   email: "bustamantegonzalo208@gmail.com",
   github: "https://github.com/GnzaDev",
@@ -14,7 +14,7 @@ export const personalInfo = {
 
 export const about = {
   description: `Egresado de Técnico Analista Programador (2023-2024).
-Actualmente cursando 4° año de Ingeniería en Informática en INACAP.
+Ingeniero en Informática titulado de INACAP.
 Especializado en frontend con React, Next.js y TypeScript.
 Expandiendo a full-stack y mobile con React Native y Expo.
 Abierto a nuevas oportunidades y desafíos.`,
@@ -57,11 +57,11 @@ export const education = [
     description: "Formación en programación, fundamentos de software y bases de datos."
   },
   {
-    degree: "Ingeniería en Informática (En curso — 4° año)",
+    degree: "Ingeniería en Informática",
     institution: "Instituto Profesional INACAP",
-    period: "2024 - Presente",
+    period: "2024 - 2026",
     description:
-      "Continuidad de estudios orientada al desarrollo de software, arquitectura de sistemas, web y aplicaciones móviles."
+      "Formación profesional en desarrollo de software, arquitectura de sistemas, web y aplicaciones móviles."
   }
 ];
 
@@ -69,13 +69,13 @@ export const education = [
 export const experience = [
   {
     position: "Desarrollador Frontend",
-    company: "Proyectos Freelance / Académicos",
+    company: "Proyectos Freelance / Personales",
     period: "2024 - Presente",
     responsibilities: [
       "Desarrollo de aplicaciones web con React y Next.js.",
       "Participación en proyectos académicos y personales usando React Native y Expo.",
       "Integración de aplicaciones con servicios como Firebase y Supabase.",
-      "Desarrollo de proyectos en paralelo a mis estudios de Ingeniería Informática."
+      "Desarrollo de proyectos propios en producción, de la idea al despliegue."
     ]
   }
 ];
