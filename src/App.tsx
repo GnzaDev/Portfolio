@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -13,7 +13,6 @@ import {
   Navbar, 
   ScrollToTop, 
   SmoothScroll, 
-  BackgroundShader,
   ThemeToggle
 } from './components';
 
@@ -23,10 +22,28 @@ import {
   SkillsSection,
   ExperienceSection,
   ProjectsSection,
+  ContactZoom,
   ContactSection
 } from './sections';
 
+// three.js is heavy and purely decorative: load it after the page is interactive.
+const BackgroundShader = lazy(() =>
+  import('./components/BackgroundShader').then(m => ({ default: m.BackgroundShader })),
+);
+
+function useIdleMount() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(() => setReady(true), { timeout: 2500 });
+    return () => cancel(id);
+  }, []);
+  return ready;
+}
+
 function App() {
+  const shaderReady = useIdleMount();
   useKeyboardNav();
 
   useEffect(() => {
@@ -50,7 +67,7 @@ function App() {
   return (
     <SmoothScroll>
       <div className="relative text-[var(--text)] min-h-screen selection:bg-[var(--text)] selection:text-[var(--bg)]">
-        <BackgroundShader />
+        {shaderReady && <Suspense fallback={null}><BackgroundShader /></Suspense>}
         
         <div className="portfolio-content w-full">
           {/* Skip to main content */}
@@ -71,6 +88,7 @@ function App() {
             <SkillsSection />
             <ExperienceSection />
             <ProjectsSection />
+            <ContactZoom />
           </main>
           
           <ContactSection />

@@ -1,7 +1,11 @@
 type TriggerBounds = { top: number; right: number; bottom: number; left: number; width: number; height: number };
 
-export function menuOriginClip(bounds: TriggerBounds, width: number, height: number) {
-  return `inset(${bounds.top}px ${Math.max(0, width - bounds.right)}px ${Math.max(0, height - bounds.bottom)}px ${bounds.left}px round ${Math.min(bounds.width, bounds.height) / 2}px)`;
+/** Circle clip centred on the trigger; progress 1 covers the farthest viewport corner. */
+export function menuOriginCircle(bounds: TriggerBounds, width: number, height: number, progress: number) {
+  const cx = bounds.left + bounds.width / 2;
+  const cy = bounds.top + bounds.height / 2;
+  const radius = Math.hypot(Math.max(cx, width - cx), Math.max(cy, height - cy));
+  return `circle(${progress ? radius : 0}px at ${cx}px ${cy}px)`;
 }
 
 export function scrollNavigationChange(previousY: number, nextY: number, heroEnd: number): boolean | null {

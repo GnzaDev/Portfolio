@@ -8,7 +8,6 @@ export { TextReveal } from './TextReveal';
 export { KineticText } from './KineticText';
 export { ThemeToggle } from './ThemeToggle';
 export { SmoothScroll } from './SmoothScroll';
-export { BackgroundShader } from './BackgroundShader';
 export { LocalTime } from './LocalTime';
 export { ScrubText } from './ScrubText';
 export { Cursor } from './Cursor';

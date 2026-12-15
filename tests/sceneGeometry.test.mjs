@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { menuOriginClip, sectionScrollTop, scrollNavigationChange } from '../src/lib/sceneGeometry.ts';
+import { menuOriginCircle, sectionScrollTop, scrollNavigationChange } from '../src/lib/sceneGeometry.ts';
 
 test('the menu grows from the actual 48px trigger, including on mobile', () => {
-  assert.equal(menuOriginClip({ top: 24, left: 318, right: 366, bottom: 72, width: 48, height: 48 }, 390, 844), 'inset(24px 24px 772px 318px round 24px)');
+  assert.equal(menuOriginCircle({ top: 24, left: 318, right: 366, bottom: 72, width: 48, height: 48 }, 390, 844, 0), 'circle(0px at 342px 48px)');
+  assert.equal(menuOriginCircle({ top: 24, left: 318, right: 366, bottom: 72, width: 48, height: 48 }, 390, 844, 1), `circle(${Math.hypot(342, 796)}px at 342px 48px)`);
 });
 
 test('a reveal-stage contact link lands on the fully revealed footer', () => {

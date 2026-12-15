@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import gsap from 'gsap';
 import { ArrowUpRight, X } from 'lucide-react';
 import { navLinks, personalInfo } from '../data/portfolio';
-import { menuOriginClip, scrollNavigationChange } from '../lib/sceneGeometry';
+import { menuOriginCircle, scrollNavigationChange } from '../lib/sceneGeometry';
 import { scrollToSection } from '../lib/navigation';
 
 const MenuClock = () => {
@@ -103,7 +103,7 @@ export const Navbar = () => {
   const closeMenu = (href?: string) => {
     destinationRef.current = href ?? null;
     if (timelineRef.current && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      timelineRef.current.timeScale(2.2).reverse();
+      timelineRef.current.timeScale(1.8).reverse();
     } else finishClose();
   };
 
@@ -123,17 +123,19 @@ export const Navbar = () => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       gsap.set(chars, { clearProps: 'all' });
       gsap.set(fades, { clearProps: 'all' });
-      gsap.set(surface, { clipPath: 'inset(12px round 32px)' });
+      gsap.set(surface, { clipPath: 'none' });
       gsap.fromTo(surface, { opacity: 0 }, { opacity: 1, duration: 0.2, clearProps: 'opacity' });
       return;
     }
     timelineRef.current = gsap.timeline({ onReverseComplete: finishClose })
+      // Uniform circular reveal from the trigger centre: no aspect-ratio stretching.
       .fromTo(surface,
-        { clipPath: menuOriginClip(trigger.getBoundingClientRect(), innerWidth, innerHeight) },
-        { clipPath: 'inset(12px round 32px)', duration: 0.65, ease: 'expo.inOut' },
+        { clipPath: menuOriginCircle(trigger.getBoundingClientRect(), innerWidth, innerHeight, 0) },
+        { clipPath: menuOriginCircle(trigger.getBoundingClientRect(), innerWidth, innerHeight, 1), duration: 0.8, ease: 'power4.inOut' },
       )
-      .fromTo(chars, { yPercent: 110 }, { yPercent: 0, stagger: 0.012, duration: 0.7, ease: 'expo.out' }, 0.25)
-      .fromTo(fades, { opacity: 0, x: -14 }, { opacity: 1, x: 0, stagger: 0.03, duration: 0.45, ease: 'power3.out' }, 0.6);
+      .fromTo(surface.querySelector('.morph-menu-links'), { y: 40 }, { y: 0, duration: 0.9, ease: 'expo.out' }, 0.3)
+      .fromTo(chars, { yPercent: 115, rotate: 6 }, { yPercent: 0, rotate: 0, stagger: 0.01, duration: 0.8, ease: 'expo.out' }, 0.35)
+      .fromTo(fades, { opacity: 0, y: 10 }, { opacity: 1, y: 0, stagger: 0.04, duration: 0.5, ease: 'power3.out' }, 0.65);
   };
 
   return (

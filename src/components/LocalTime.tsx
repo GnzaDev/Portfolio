@@ -29,8 +29,8 @@ export const LocalTime: React.FC = () => {
   return (
     <div className="flex items-center gap-4 font-mono text-xs text-[var(--text-muted)] tracking-widest">
       <div className="flex items-center gap-2">
-        <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.6)]" />
-        <span className="uppercase text-[var(--text)] opacity-70 font-semibold tracking-wide">Available</span>
+        <div className="w-1.5 h-1.5 rounded-full bg-[var(--text)] animate-pulse" aria-hidden="true" />
+        <span className="uppercase text-[var(--text)] opacity-70 font-semibold tracking-wide">Disponible</span>
       </div>
       <span className="opacity-30">—</span>
       <span className="uppercase tracking-widest">SCL {time}</span>
