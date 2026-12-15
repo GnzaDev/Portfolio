@@ -1,13 +1,94 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { experience, education } from '../data/portfolio';
-import { TextReveal, FadeInView } from '../components';
+import { TextReveal } from '../components';
+
+interface TimelineEntry {
+  period: string;
+  title: string;
+  org: string;
+  body: React.ReactNode;
+}
+
+const startYear = (period: string) => period.split(/\s*[-–]\s*/)[0];
+
+const workEntries: TimelineEntry[] = experience.map(exp => ({
+  period: exp.period,
+  title: exp.position,
+  org: exp.company,
+  body: (
+    <ul className="space-y-3">
+      {exp.responsibilities.map(resp => (
+        <li key={resp} className="flex items-start gap-4">
+          <span className="timeline-bullet mt-1.5 text-xs" aria-hidden="true">+</span>
+          {resp}
+        </li>
+      ))}
+    </ul>
+  ),
+}));
+
+const educationEntries: TimelineEntry[] = education.map(edu => ({
+  period: edu.period,
+  title: edu.degree,
+  org: edu.institution,
+  body: <p>{edu.description}</p>,
+}));
+
+const TimelineGroup = ({ label, entries }: { label: string; entries: TimelineEntry[] }) => (
+  <div className="timeline-group">
+    <h3 className="timeline-group-label font-mono">{label}</h3>
+    {entries.map(entry => (
+      <article key={entry.title} className="timeline-entry">
+        <span className="timeline-dot" aria-hidden="true" />
+        <span className="timeline-year font-heading" aria-hidden="true">{startYear(entry.period)}</span>
+        <div className="timeline-content">
+          <p className="timeline-period font-mono">{entry.period}</p>
+          <h4 className="timeline-title font-heading">{entry.title}</h4>
+          <p className="timeline-org font-mono">{entry.org}</p>
+          <div className="timeline-body">{entry.body}</div>
+        </div>
+      </article>
+    ))}
+  </div>
+);
 
 export const ExperienceSection: React.FC = () => {
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const media = gsap.matchMedia();
+
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      // The progress line draws down the track as you read it.
+      gsap.fromTo('.timeline-progress', { scaleY: 0 }, {
+        scaleY: 1, ease: 'none',
+        scrollTrigger: { trigger: track, start: 'top 65%', end: 'bottom 65%', scrub: 0.5 },
+      });
+
+      // Each entry lights up when the line reaches its dot.
+      gsap.utils.toArray<HTMLElement>('.timeline-entry', track).forEach(entry => {
+        ScrollTrigger.create({ trigger: entry, start: 'top 65%', end: 'max', toggleClass: { targets: entry, className: 'is-active' } });
+        gsap.from(entry.querySelector('.timeline-content'), {
+          x: 40, opacity: 0, duration: 0.8, ease: 'power3.out',
+          scrollTrigger: { trigger: entry, start: 'top 80%', once: true },
+        });
+        gsap.from(entry.querySelector('.timeline-year'), {
+          yPercent: 60, opacity: 0, duration: 1, ease: 'expo.out',
+          scrollTrigger: { trigger: entry, start: 'top 80%', once: true },
+        });
+      });
+    });
+
+    return () => media.revert();
+  }, []);
+
   return (
     <section id="experience" className="py-32 md:py-48 px-6 md:px-12 lg:px-24 bg-[var(--bg)] relative z-10">
       <div className="max-w-screen-2xl mx-auto flex flex-col gap-16 md:gap-24 relative">
-        
-        {/* Left Column (Sticky Title) */}
         <div className="w-full min-w-0">
           <div className="flex items-start gap-4 mb-4">
             <span className="font-mono text-sm text-[var(--text-muted)] shrink-0 mt-2 tracking-widest">03</span>
@@ -20,75 +101,11 @@ export const ExperienceSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Right Column (Scrollable Content) */}
-        <div className="w-full lg:w-2/3 lg:ml-auto experience-track flex flex-col gap-12 lg:gap-24 pb-32">
-          
-          {/* Work Experience */}
-          <div className="flex flex-col gap-16">
-            {experience.map((exp, i) => (
-              <FadeInView key={i} direction="up" delay={i * 0.1}>
-                <div className="experience-row relative group transition-all duration-500 ease-out border-l border-[var(--border)] pl-8 md:pl-12 hover:border-[var(--text)]">
-                  {/* Glowing dot indicator on hover */}
-                  <div className="absolute left-0 top-3 w-1.5 h-1.5 bg-[var(--text)] rounded-full -translate-x-[4px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_10px_var(--text)]" />
-                  
-                  <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6 mb-4">
-                    <span className="font-mono text-xs md:text-sm text-[var(--text-muted)] tracking-widest shrink-0 uppercase">
-                      {exp.period}
-                    </span>
-                    <h3 className="font-heading text-3xl md:text-4xl font-bold text-[var(--text)] tracking-tight">
-                      {exp.position}
-                    </h3>
-                  </div>
-                  
-                  <p className="font-mono text-sm text-[var(--text-secondary)] uppercase tracking-wider mb-6">
-                    {exp.company}
-                  </p>
-                  
-                  <ul className="space-y-4">
-                    {exp.responsibilities.map((resp, j) => (
-                      <li key={j} className="font-body text-base text-[var(--text-muted)] group-hover:text-[var(--text-secondary)] transition-colors duration-300 flex items-start gap-4">
-                        <span className="text-[var(--border-hover)] group-hover:text-[var(--text)] mt-1.5 text-xs transition-colors duration-300">
-                          +
-                        </span>
-                        {resp}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </FadeInView>
-            ))}
-          </div>
-
-          <div className="w-full h-px bg-[var(--border)] my-4" />
-
-          {/* Education */}
-          <div className="flex flex-col gap-16">
-            <h4 className="font-heading text-2xl font-bold text-[var(--text-muted)] pl-8 md:pl-12 tracking-tight">EDUCATION</h4>
-            {education.map((edu, i) => (
-              <FadeInView key={`edu-${i}`} direction="up" delay={i * 0.1}>
-                <div className="experience-row relative group transition-all duration-500 ease-out border-l border-[var(--border)] pl-8 md:pl-12 hover:border-[var(--text)]">
-                  <div className="absolute left-0 top-3 w-1.5 h-1.5 bg-[var(--text)] rounded-full -translate-x-[4px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_10px_var(--text)]" />
-                  
-                  <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6 mb-4">
-                    <span className="font-mono text-xs md:text-sm text-[var(--text-muted)] tracking-widest shrink-0 uppercase">
-                      {edu.period}
-                    </span>
-                    <h3 className="font-heading text-2xl md:text-3xl font-bold text-[var(--text)] tracking-tight">
-                      {edu.degree}
-                    </h3>
-                  </div>
-                  
-                  <p className="font-mono text-sm text-[var(--text-secondary)] uppercase tracking-wider mb-4">
-                    {edu.institution}
-                  </p>
-                  <p className="font-body text-base text-[var(--text-muted)] group-hover:text-[var(--text-secondary)] transition-colors duration-300">
-                    {edu.description}
-                  </p>
-                </div>
-              </FadeInView>
-            ))}
-          </div>
-
+        <div ref={trackRef} className="timeline w-full lg:w-2/3 lg:ml-auto pb-16">
+          <span className="timeline-rail" aria-hidden="true" />
+          <span className="timeline-progress" aria-hidden="true" />
+          <TimelineGroup label="Work" entries={workEntries} />
+          <TimelineGroup label="Education" entries={educationEntries} />
         </div>
       </div>
     </section>
