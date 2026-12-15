@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { SplitText } from 'gsap/SplitText';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { personalInfo, stats } from '../data/portfolio';
 import { ScrambleText } from '../components';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
@@ -14,6 +15,26 @@ export const HeroSection: React.FC = () => {
   const statsRef = useRef<HTMLDivElement>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement>(null);
   const splitRef = useRef<SplitText | null>(null);
+  const hoveringRef = useRef(false);
+
+  // Size the name so it spans the full content width (edge to edge), capped by viewport height.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const name = nameRef.current;
+    if (!section || !name) return;
+    const fit = () => {
+      name.style.fontSize = '100px';
+      const styles = getComputedStyle(section);
+      const available = section.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
+      const size = Math.min((100 * available) / name.scrollWidth, window.innerHeight * 0.42);
+      name.style.fontSize = `${Math.floor(size)}px`;
+    };
+    fit();
+    document.fonts.ready.then(() => { fit(); ScrollTrigger.refresh(); });
+    const observer = new ResizeObserver(() => fit());
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!sectionRef.current || !nameRef.current) return;
@@ -70,6 +91,19 @@ export const HeroSection: React.FC = () => {
         .to([subtitleRef.current, statsRef.current, '.hero-actions'], { y: -36, opacity: 0, stagger: 0.04, duration: 0.5 }, 0)
         .fromTo('.hero-handoff-line', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 0.75 }, 0.1);
 
+      // Idle wave: a stretch travels across the letters every few seconds to hint they are interactive.
+      const wave = () => {
+        if (!splitRef.current) return; // unmounted: stop rescheduling
+        const inView = (sectionRef.current?.getBoundingClientRect().bottom ?? 0) > innerHeight * 0.5;
+        if (!hoveringRef.current && inView && document.visibilityState === 'visible') {
+          gsap.timeline()
+            .to(chars, { scaleY: 1.35, y: -10, duration: 0.35, ease: 'power2.out', stagger: 0.06, transformOrigin: '50% 100%' })
+            .to(chars, { scaleY: 1, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.45)', stagger: 0.06 }, 0.3);
+        }
+        gsap.delayedCall(4.5, wave);
+      };
+      gsap.delayedCall(2.2, wave);
+
     });
 
     return () => {
@@ -85,6 +119,7 @@ export const HeroSection: React.FC = () => {
     if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
     
     if (!splitRef.current) return;
+    hoveringRef.current = true;
     const chars = splitRef.current.chars;
     
     chars.forEach((char) => {
@@ -132,6 +167,7 @@ export const HeroSection: React.FC = () => {
   };
 
   const handleMouseLeave = () => {
+    hoveringRef.current = false;
     if (!splitRef.current) return;
     gsap.to(splitRef.current.chars, {
       scaleY: 1,
