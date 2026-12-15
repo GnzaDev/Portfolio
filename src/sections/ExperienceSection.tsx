@@ -1,19 +1,17 @@
-import React, { useRef, useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
 import { experience, education } from '../data/portfolio';
 import { TextReveal, FadeInView } from '../components';
 
 export const ExperienceSection: React.FC = () => {
   return (
     <section id="experience" className="py-32 md:py-48 px-6 md:px-12 lg:px-24 bg-[var(--bg)] relative z-10">
-      <div className="max-w-screen-2xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-32 relative">
+      <div className="max-w-screen-2xl mx-auto flex flex-col gap-16 md:gap-24 relative">
         
         {/* Left Column (Sticky Title) */}
-        <div className="w-full lg:w-1/3 lg:sticky lg:top-40 h-fit">
+        <div className="w-full min-w-0">
           <div className="flex items-start gap-4 mb-4">
             <span className="font-mono text-sm text-[var(--text-muted)] shrink-0 mt-2 tracking-widest">03</span>
-            <TextReveal as="h2" className="font-heading text-5xl md:text-7xl font-black text-[var(--text)] tracking-tighter leading-none">
+            <TextReveal as="h2" className="font-heading text-[clamp(2.5rem,11vw,11rem)] font-black text-[var(--text)] tracking-tighter leading-none">
               EXPERIENCE
             </TextReveal>
           </div>
@@ -23,7 +21,7 @@ export const ExperienceSection: React.FC = () => {
         </div>
 
         {/* Right Column (Scrollable Content) */}
-        <div className="w-full lg:w-2/3 experience-track flex flex-col gap-12 lg:gap-24 pb-32">
+        <div className="w-full lg:w-2/3 lg:ml-auto experience-track flex flex-col gap-12 lg:gap-24 pb-32">
           
           {/* Work Experience */}
           <div className="flex flex-col gap-16">

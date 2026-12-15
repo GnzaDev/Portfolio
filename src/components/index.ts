@@ -1,6 +1,5 @@
 export { Navbar } from './Navbar';
 export { ScrollToTop } from './ScrollToTop';
-export { LoadingSpinner } from './LoadingSpinner';
 export { TypingEffect } from './TypingEffect';
 export { MagneticButton } from './MagneticButton';
 export { ScrambleText } from './ScrambleText';

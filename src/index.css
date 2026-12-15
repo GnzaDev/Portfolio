@@ -1,5 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
+@import './styles/work-gallery.css';
+@import './styles/immersive-scenes.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,8 +11,8 @@
   --bg: #0a0a0a;
   --bg-elevated: #111111;
   --text: #fafafa;
-  --text-secondary: #666666;
-  --text-muted: #444444;
+  --text-secondary: #a1a1aa;
+  --text-muted: #929299;
   --accent: #ffffff;
   --border: #1a1a1a;
   --border-hover: #333333;
@@ -23,7 +26,7 @@
   --bg-elevated: #ffffff;
   --text: #0a0a0a;
   --text-secondary: #444444;
-  --text-muted: #888888;
+  --text-muted: #62626a;
   --accent: #000000;
   --border: #e0e0e0;
   --border-hover: #cccccc;
@@ -48,8 +51,8 @@ body {
 }
 
 ::selection {
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
+  background: var(--text);
+  color: var(--bg);
 }
 
 .font-heading {
@@ -68,7 +71,7 @@ body {
 .nav-overlay {
   position: fixed;
   inset: 0;
-  background: #0a0a0a;
+  background: var(--bg);
   z-index: 100;
   clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
 }
@@ -335,51 +338,6 @@ body {
   font-size: 0.75rem;
 }
 
-/* Loading Screen */
-.loading-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: var(--bg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.loading-counter {
-  font-family: var(--font-heading);
-  font-size: clamp(4rem, 15vw, 10rem);
-  font-weight: 900;
-  color: var(--text);
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
-.loading-bar {
-  width: 200px;
-  height: 1px;
-  background: var(--border);
-  margin-top: 2rem;
-  overflow: hidden;
-}
-
-.loading-bar-fill {
-  height: 100%;
-  background: var(--text);
-  transform-origin: left;
-  transform: scaleX(0);
-}
-
-.loading-text {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-top: 1.5rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 /* Scroll Progress (Vertical) */
 .scroll-progress {
   position: fixed;
@@ -421,6 +379,9 @@ body {
 .text-reveal-line {
   overflow: hidden;
   display: block;
+  /* padding keeps ascenders/descenders unclipped; negative margin preserves layout */
+  padding-block: 0.12em;
+  margin-block: -0.12em;
 }
 
 .text-reveal-line > div {
@@ -491,7 +452,7 @@ a:focus-visible {
 /* Print */
 @media print {
   body { background: white; color: black; }
-  .nav-overlay, .hamburger, .scroll-progress, .loading-screen { display: none; }
+  .nav-overlay, .hamburger, .scroll-progress { display: none; }
 }
 
 /* Utility classes */

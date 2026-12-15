@@ -1,13 +1,15 @@
 import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { personalInfo, stats } from '../data/portfolio';
 import { ScrambleText } from '../components';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { scrollToSection } from '../lib/navigation';
 
 export const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const nameRef = useRef<HTMLHeadingElement>(null);
+  const nameStageRef = useRef<HTMLDivElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement>(null);
@@ -20,7 +22,7 @@ export const HeroSection: React.FC = () => {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 2.5 });
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       // Create SplitText
       splitRef.current = new SplitText(nameRef.current!, { type: 'chars' });
@@ -28,41 +30,53 @@ export const HeroSection: React.FC = () => {
       
       // Load animation
       tl.from(chars, {
-        y: 120,
-        rotateX: -90,
+        y: 48,
+        rotateX: -18,
         opacity: 0,
-        stagger: 0.05,
-        duration: 1,
+        filter: 'blur(4px)',
+        stagger: 0.035,
+        duration: 0.75,
         ease: 'power4.out',
       });
 
       if (subtitleRef.current) {
-        tl.from(subtitleRef.current, { y: 30, opacity: 0, duration: 0.8 }, '-=0.4');
+        tl.from(subtitleRef.current, { y: 12, opacity: 0, duration: 0.45 }, 0.25);
       }
 
       if (statsRef.current) {
-        tl.from(statsRef.current.children, { y: 30, opacity: 0, stagger: 0.1, duration: 0.6 }, '-=0.4');
+        tl.from(statsRef.current.children, { y: 12, opacity: 0, stagger: 0.04, duration: 0.4 }, 0.35);
       }
 
+      tl.from('.hero-actions', { opacity: 0, duration: 0.35 }, 0.45);
       if (scrollIndicatorRef.current) {
-        tl.from(scrollIndicatorRef.current, { opacity: 0, duration: 0.5 }, '-=0.2');
+        tl.from(scrollIndicatorRef.current, { opacity: 0, duration: 0.35 }, 0.45);
         gsap.to(scrollIndicatorRef.current, { y: 8, duration: 1.5, repeat: -1, yoyo: true, ease: 'power1.inOut' });
       }
 
-      // Parallax
-      gsap.to(nameRef.current, {
-        y: -100,
-        opacity: 0.3,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1,
-        },
+      // The name travels towards the persistent signature; hover owns only its letters.
+      const stage = nameStageRef.current!;
+      const distance = () => sectionRef.current!.offsetHeight * 0.8;
+      const brand = () => document.querySelector<HTMLElement>('.site-brand-name');
+      const handoff = gsap.timeline({
+        scrollTrigger: { trigger: sectionRef.current, start: 'top top', end: () => `+=${distance()}`, scrub: 0.6, invalidateOnRefresh: true },
       });
+      handoff.to(stage, {
+        x: () => innerWidth < 768 ? 0 : (brand()?.getBoundingClientRect().left ?? 32) - stage.offsetLeft,
+        y: () => innerWidth < 768 ? -40 : 38 - stage.offsetTop + distance(),
+        scale: () => innerWidth < 768 ? 0.85 : (brand()?.offsetWidth ?? 60) / stage.offsetWidth,
+        transformOrigin: 'left top', duration: 1, ease: 'power2.inOut',
+      }, 0)
+        .to(stage, { opacity: 0, duration: 0.15 }, 0.85)
+        .to([subtitleRef.current, statsRef.current, '.hero-actions'], { y: -36, opacity: 0, stagger: 0.04, duration: 0.5 }, 0)
+        .fromTo('.hero-handoff-line', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 0.75 }, 0.1);
+
     });
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      splitRef.current?.revert();
+      splitRef.current = null;
+    };
   }, []);
 
   // Proximity Hover Effect (Stretch & Blur)
@@ -134,12 +148,13 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="min-h-screen flex flex-col justify-center relative px-8 md:px-16 lg:px-24 overflow-hidden"
+      className="hero-scene min-h-screen flex flex-col justify-center relative px-8 md:px-16 lg:px-24 overflow-hidden"
       id="hero"
     >
       {/* Main name Container */}
       <div 
-        className="relative inline-block mt-12 md:mt-0 cursor-crosshair z-10 py-12"
+        ref={nameStageRef}
+        className="hero-name-stage relative inline-block mt-12 md:mt-0 cursor-crosshair z-10 py-12"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       >
@@ -174,10 +189,16 @@ export const HeroSection: React.FC = () => {
         ))}
       </div>
 
+      <div className="hero-actions">
+        <a href="#projects" className="hero-project-link" onClick={event => { event.preventDefault(); scrollToSection('#projects'); }}>Explorar proyectos <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <a href="#about" className="hero-about-link" onClick={event => { event.preventDefault(); scrollToSection('#about'); }}>Sobre mí <ArrowDownRight size={16} aria-hidden="true" /></a>
+      </div>
+      <div className="hero-handoff-line" aria-hidden="true" />
+
       {/* Scroll indicator */}
       <div
         ref={scrollIndicatorRef}
-        className="absolute bottom-12 left-8 md:left-16 lg:left-24 flex flex-col items-center gap-3 relative z-20"
+        className="absolute bottom-12 right-8 md:right-16 lg:right-24 flex flex-col items-center gap-3 z-20"
       >
         <span className="font-mono text-[10px] text-[var(--text-muted)] tracking-[0.2em] uppercase"
           style={{ writingMode: 'vertical-rl' }}

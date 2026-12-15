@@ -1,173 +1,194 @@
-import React, { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, LockKeyhole, AudioLines, MapPin, Pill, Sparkles, Radio, Utensils, MessagesSquare, KeyRound, Code2 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { projects } from '../data/portfolio';
-import { TextReveal, MagneticButton } from '../components';
 
-export const ProjectsSection: React.FC = () => {
+const projectIcons: Record<string, LucideIcon> = {
+  GnzaSync: AudioLines, DondeComerBAES: MapPin, 'Farmacia App': Pill, Tinkay: Sparkles,
+  'StreamBot Discord': Radio, RestioAPP: Utensils, DimePiola: MessagesSquare, KeysBot: KeyRound,
+};
+
+export const ProjectsSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const bgTextRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
-    const bgText = bgTextRef.current;
     if (!section || !track) return;
+    const media = gsap.matchMedia();
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      // Horizontal scroll
-      const scrollDistance = track.scrollWidth - window.innerWidth;
-      
-      const tl = gsap.timeline({
+    media.add('(min-width: 1024px) and (min-height: 800px) and (prefers-reduced-motion: no-preference)', () => {
+      const cards = gsap.utils.toArray<HTMLElement>('.work-card', track);
+      const distance = () => Math.max(0, track.scrollWidth - section.clientWidth);
+      const journey = gsap.to(track, {
+        x: () => -distance(), ease: 'none',
         scrollTrigger: {
-          trigger: section,
-          pin: true,
-          start: 'top top',
-          end: `+=${scrollDistance}`,
-          scrub: 1,
-          anticipatePin: 1,
-        }
-      });
-
-      tl.to(track, {
-        x: -scrollDistance,
-        ease: 'none',
-      });
-
-      // Background text parallax
-      if (bgText) {
-        tl.to(bgText, {
-          x: scrollDistance * 0.4, // Parallax movement
-          ease: 'none',
-        }, 0);
-      }
-
-      // Individual cards entrance animation
-      const cards = track.querySelectorAll('.project-card-wrapper');
-      cards.forEach((card) => {
-        gsap.from(card, {
-          y: 80,
-          opacity: 0,
-          scale: 0.8,
-          duration: 1.2,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: card,
-            containerAnimation: tl,
-            start: 'left 85%',
-            toggleActions: 'play none none reverse',
+          trigger: section, start: 'top top', end: () => `+=${distance()}`,
+          pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true,
+          onUpdate: self => {
+            if (barRef.current) gsap.set(barRef.current, { scaleX: self.progress });
+            setActive(Math.round(self.progress * (projects.length - 1)));
           },
-        });
+        },
+      });
+      triggerRef.current = journey.scrollTrigger!;
+
+      const splits: SplitText[] = [];
+      cards.forEach((card, i) => {
+        const icon = card.querySelector('.work-project-icon');
+        const copy = card.querySelector('.work-copy');
+        const number = card.querySelector('.work-number');
+        const title = card.querySelector('.work-copy h3');
+        const enter = { trigger: card, containerAnimation: journey };
+
+        const dim = card.querySelector('.work-dim');
+        const numberText = card.querySelector('.work-number text');
+        const rest = 'center 42%'; // resting position of the first/last cards
+        // Depth: cards swing in from the right and out to the left around the perspective stage.
+        gsap.set(card, { transformOrigin: '50% 50%' });
+        if (i > 0) {
+          gsap.fromTo(card, { rotateY: -18, scale: 0.86 }, { rotateY: 0, scale: 1, ease: 'none', scrollTrigger: { ...enter, start: 'left right', end: rest, scrub: true } });
+          gsap.fromTo(dim, { opacity: 0.55 }, { opacity: 0, ease: 'none', scrollTrigger: { ...enter, start: 'left right', end: rest, scrub: true } });
+          // Number draws in, then fills with the accent.
+          gsap.fromTo(numberText, { strokeDashoffset: 2000 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { ...enter, start: 'left right', end: 'center 60%', scrub: true } });
+          gsap.fromTo(numberText, { fillOpacity: 0 }, { fillOpacity: 0.08, ease: 'none', scrollTrigger: { ...enter, start: 'center 60%', end: rest, scrub: true } });
+        }
+        gsap.fromTo(card, { rotateY: 0, scale: 1 }, { rotateY: 18, scale: 0.86, ease: 'none', immediateRender: false, scrollTrigger: { ...enter, start: rest, end: 'right left', scrub: true } });
+        gsap.fromTo(dim, { opacity: 0 }, { opacity: 0.55, ease: 'none', immediateRender: false, scrollTrigger: { ...enter, start: rest, end: 'right left', scrub: true } });
+        // Outline number lags behind the card (slower parallax).
+        gsap.fromTo(number, { xPercent: -14 }, { xPercent: 14, ease: 'none', scrollTrigger: { ...enter, start: 'left right', end: 'right left', scrub: true } });
+        // Clip-path wipe as the card enters (the first card starts revealed).
+        if (i > 0) {
+          gsap.fromTo(copy,
+            { clipPath: 'inset(0% 100% 0% 0% round 32px)' },
+            { clipPath: 'inset(0% 0% 0% 0% round 32px)', ease: 'none', scrollTrigger: { ...enter, start: 'left 95%', end: 'left 40%', scrub: true } },
+          );
+        }
+        // Title characters rise in once the card is on screen.
+        if (title) {
+          const split = new SplitText(title, { type: 'words,chars' });
+          splits.push(split);
+          gsap.from(split.chars, {
+            y: 70, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.03,
+            scrollTrigger: i === 0
+              ? { trigger: section, start: 'top 70%', toggleActions: 'play none none none' }
+              : { ...enter, start: 'left 70%', toggleActions: 'play none none reverse' },
+          });
+        }
+        // Cascade once the card is ~60% from the left: icon pop, tags, then actions.
+        const tags = card.querySelectorAll('.work-tech li');
+        const actions = card.querySelectorAll('.work-actions > *');
+        gsap.timeline({
+          scrollTrigger: i === 0
+            ? { trigger: section, start: 'top 70%', toggleActions: 'play none none none' }
+            : { ...enter, start: 'left 60%', toggleActions: 'play none none reverse' },
+        })
+          .from(icon, { scale: 0.5, rotate: -30, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 0.25)
+          .from(tags, { y: 22, opacity: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06 }, 0.5)
+          .from(actions, { y: 22, opacity: 0, duration: 0.5, ease: 'power3.out', stagger: 0.1 }, '>-0.2');
+      });
+      return () => { splits.forEach(split => split.revert()); triggerRef.current = null; };
+    });
+
+    // Stacked layout (no pin): per-card reveal and number drift.
+    media.add('(prefers-reduced-motion: no-preference) and (max-width: 1023px), (prefers-reduced-motion: no-preference) and (max-height: 799px)', () => {
+      gsap.utils.toArray<HTMLElement>('.work-card', track).forEach(card => {
+        gsap.from(card, { opacity: 0, y: 56, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none none' } });
+        gsap.fromTo(card.querySelector('.work-number'), { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
     });
 
-    return () => ctx.revert();
+    // Cursor spotlight: one delegated listener, skipped on touch devices.
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const onMove = (e: PointerEvent) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>('.work-card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    };
+    if (fine) section.addEventListener('pointermove', onMove);
+
+    // Refresh after the display font has settled.
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener('portfolio:ready', refresh);
+    return () => {
+      window.removeEventListener('portfolio:ready', refresh);
+      section.removeEventListener('pointermove', onMove);
+      media.revert();
+    };
   }, []);
 
+  const goToProject = (index: number) => {
+    const next = Math.max(0, Math.min(projects.length - 1, index));
+    const trigger = triggerRef.current;
+    if (trigger && trackRef.current) {
+      const card = trackRef.current.children[next] as HTMLElement;
+      const first = trackRef.current.children[0] as HTMLElement;
+      const distance = trackRef.current.scrollWidth - sectionRef.current!.clientWidth;
+      const progress = Math.min(1, (card.offsetLeft - first.offsetLeft) / distance);
+      window.scrollTo({ top: trigger.start + progress * (trigger.end - trigger.start), behavior: 'smooth' });
+    } else {
+      document.getElementById(`project-${next}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   return (
-    <section 
-      id="projects" 
-      ref={sectionRef} 
-      className="h-screen overflow-hidden bg-[var(--bg)] flex items-center relative"
-    >
-      {/* Huge Background Text */}
-      <div 
-        ref={bgTextRef}
-        className="absolute top-1/2 left-0 -translate-y-1/2 pointer-events-none whitespace-nowrap z-0 opacity-[0.03]"
-        style={{ transform: 'translateY(-50%)' }}
-      >
-        <span className="font-heading font-black text-[30vw] tracking-tighter leading-none">
-          SELECTED WORKS
-        </span>
-      </div>
-
-      {/* Background Section header (Fixed during pin) */}
-      <div className="absolute top-12 md:top-24 left-8 md:left-16 lg:left-24 z-10 pointer-events-none">
-        <div className="flex items-start gap-4 md:gap-8">
-          <span className="font-mono text-sm text-[var(--text-muted)] shrink-0 mt-2">04</span>
-          <TextReveal as="h2" className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-[var(--text)] tracking-tight">
-            PROYECTOS
-          </TextReveal>
+    <section id="projects" ref={sectionRef} className="work-gallery" aria-labelledby="work-title">
+      <header className="work-heading">
+        <div className="work-title-row">
+          <span className="font-mono work-section-number">04</span>
+          <h2 id="work-title" className="font-heading">PROYECTOS<span className="work-total">({String(projects.length).padStart(2, '0')})</span></h2>
         </div>
-      </div>
+        <p>Ideas que salen de la pantalla.<br /><span>Y se convierten en algo real.</span></p>
+      </header>
 
-      {/* Horizontal Track */}
-      <div 
-        ref={trackRef} 
-        className="projects-track flex items-center h-full px-8 md:px-24 pt-24 pb-12 gap-12 md:gap-24 z-10"
-        style={{ width: 'max-content' }}
-      >
-        {projects.map((project, i) => (
-          <div 
-            key={project.title} 
-            className="project-card-wrapper flex-shrink-0 w-[85vw] max-w-xl md:max-w-3xl h-[60vh] min-h-[400px] relative"
-          >
-            <div className="w-full h-full rounded-[2rem] border border-white/5 bg-[#050505]/80 overflow-hidden relative group flex flex-col justify-end p-8 md:p-12 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
-              
-              {/* Monochromatic Glow that reveals on hover (minimalist premium look) */}
-              <div className="absolute top-0 right-0 w-[30rem] h-[30rem] bg-gradient-to-bl from-white/5 via-white/[0.02] to-transparent rounded-full blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 translate-x-1/4 -translate-y-1/4 pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-[20rem] h-[20rem] bg-gradient-to-tr from-white/5 to-transparent rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 -translate-x-1/4 translate-y-1/4 pointer-events-none" />
-
-              {/* Noise texture overlay for premium feel */}
-              <div className="absolute inset-0 opacity-[0.015] mix-blend-overlay pointer-events-none" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")' }} />
-
-              {/* Card Content Layer */}
-              <div className="relative z-20 w-full">
-                
-                {/* Title & Desc */}
-                <div className="transform transition-transform duration-700 ease-out md:group-hover:-translate-y-4">
-                  <div className="flex items-center gap-4 mb-3">
-                    <span className="font-mono text-xl md:text-2xl font-black text-white/40 md:text-white/20 transition-colors duration-500 md:group-hover:text-white/40">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <div className="h-[1px] w-12 bg-white/10 md:group-hover:w-24 md:group-hover:bg-white/20 transition-all duration-700 ease-out" />
-                  </div>
-                  <h3 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 tracking-tight drop-shadow-lg">
-                    {project.title}
-                  </h3>
-                  <p className="font-body text-sm md:text-base text-white/80 md:text-white/50 line-clamp-3 md:line-clamp-none max-w-xl leading-relaxed md:group-hover:text-white/80 transition-colors duration-500">
-                    {project.description}
-                  </p>
-                  
-                  {/* Premium Tech Stack Badges (Strictly Minimalist) */}
-                  <div className="flex flex-wrap gap-2 md:gap-3 mt-8">
-                    {project.tech.map(t => (
-                      <span key={t} className="font-mono text-[10px] md:text-[11px] text-white/80 md:text-white/50 bg-white/10 md:bg-white/[0.02] border border-white/20 md:border-white/5 px-3 md:px-4 py-1.5 md:py-2 rounded-full backdrop-blur-md transition-all duration-300 md:group-hover:bg-white/10 md:group-hover:text-white md:group-hover:border-white/20 flex items-center gap-2 shadow-sm">
-                        <span className="w-1.5 h-1.5 rounded-full bg-white md:bg-white/20 md:group-hover:bg-white md:group-hover:shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-all duration-300" />
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Action Buttons (Always visible on mobile, reveal on hover on desktop) */}
-                <div className="flex gap-4 mt-8 opacity-100 transform translate-y-0 md:opacity-0 md:translate-y-8 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-700 ease-out">
-                  {project.demo && (
-                    <MagneticButton href={project.demo} target="_blank" rel="noopener noreferrer" variant="primary">
-                      VER DEMO ↗
-                    </MagneticButton>
-                  )}
-                  {project.repo && (
-                    <MagneticButton href={project.repo} target="_blank" rel="noopener noreferrer" variant="outline">
-                      VER CÓDIGO
-                    </MagneticButton>
-                  )}
-                </div>
+      <div className="work-stage">
+      <div ref={trackRef} className="work-track">
+        {projects.map((project, i) => {
+          const Icon = projectIcons[project.title] ?? Code2;
+          return (
+          <article key={project.title} id={`project-${i}`} className="work-card" aria-labelledby={`project-title-${i}`} onFocusCapture={() => { if (triggerRef.current && active !== i) goToProject(i); }}>
+            <span className="work-glow" aria-hidden="true" />
+            <svg className="work-number font-heading" viewBox="0 0 420 260" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><text x="420" y="240" textAnchor="end">{String(i + 1).padStart(2, '0')}</text></svg>
+            <div className="work-copy">
+              <div className="work-card-meta font-mono">
+                <span>{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
+                <span>{project.status === 'PRIVATE' ? <><LockKeyhole size={12} aria-hidden="true" /> Privado</> : project.status === 'ACADEMIC' ? 'Académico' : 'Activo'}</span>
               </div>
-
-              {/* Bottom Fade Gradient for text readability */}
-              <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent z-10 pointer-events-none" />
+              <div className="work-project-title"><Icon className="work-project-icon" strokeWidth={1.3} aria-hidden="true" /><h3 id={`project-title-${i}`} className="font-heading">{project.title}</h3></div>
+              <p className="work-description">{project.description}</p>
+              <ul className="work-tech" aria-label="Tecnologías">
+                {project.tech.map(tech => <li key={tech}>{tech}</li>)}
+              </ul>
+              <div className="work-actions">
+                {project.demo && <a className="work-button work-button-primary" href={project.demo} target="_blank" rel="noopener noreferrer"><span className="wb-label"><span data-text="Explorar web">Explorar web</span></span><span className="wb-arrow" aria-hidden="true"><ArrowUpRight size={18} /><ArrowUpRight size={18} /></span><span className="sr-only"> de {project.title} (nueva pestaña)</span></a>}
+                {project.repo && <a className={`work-button ${project.demo ? '' : 'work-button-primary'}`} href={project.repo} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" /> Ver código<span className="sr-only"> de {project.title} (nueva pestaña)</span></a>}
+                {!project.demo && !project.repo && <span className="work-no-link">{project.status === 'PRIVATE' ? 'Proyecto privado' : 'Aplicación de escritorio'} <ArrowUpRight size={16} aria-hidden="true" /></span>}
+              </div>
             </div>
-          </div>
-        ))}
-        
-        {/* Spacer at the end for clean padding */}
-        <div className="w-[10vw]" />
+            <span className="work-dim" aria-hidden="true" />
+          </article>
+          );
+        })}
       </div>
+      </div>
+
+      <nav className="work-navigation" aria-label="Recorrido de proyectos">
+        <button className="work-icon-button" onClick={() => goToProject(active - 1)} disabled={active === 0} aria-label="Proyecto anterior"><ArrowLeft size={14} aria-hidden="true" /></button>
+        <div className="work-progress">
+          <div className="work-progress-label font-mono"><span>{String(active + 1).padStart(2, '0')}</span><span className="work-current-name">{projects[active].title}</span></div>
+          <div className="work-progress-track" aria-hidden="true"><span ref={barRef} className="work-progress-bar" /></div>
+        </div>
+        <button className="work-icon-button" onClick={() => goToProject(active + 1)} disabled={active === projects.length - 1} aria-label="Proyecto siguiente"><ArrowRight size={14} aria-hidden="true" /></button>
+      </nav>
     </section>
   );
 };

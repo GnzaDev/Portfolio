@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { scrollToSection } from '../lib/navigation';
 
 const SECTION_MAP: Record<string, string> = {
   '1': '#about',
@@ -18,12 +19,8 @@ export function useKeyboardNav() {
       if (!section) return;
 
       e.preventDefault();
-      const el = document.querySelector(section);
-      if (el) {
-        const offset = 80;
-        const top = el.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
+      if (document.querySelector('dialog[open]')) return;
+      scrollToSection(section);
     };
 
     window.addEventListener('keydown', handleKeyDown);

@@ -84,15 +84,7 @@ export const experience = [
 
 export const projects = [
   {
-    title: "GnzaSync",
-    description: "Herramienta profesional de traducción universal en tiempo real para PC, optimizada para transmisiones en vivo. Incorpora motor IA en Python, captura de sistema (Loopback), VAD, e IA local (Faster-Whisper) totalmente offline. Interfaz Glassmorphism moderna (React + Tauri) con overlay dinámico (PIP) y atajos globales.",
-    tech: ["Python", "React", "Tauri", "Faster-Whisper"],
-    status: "ACTIVO",
-    featured: true
-  },
-  {
-    title: "DondeComerBAES",
-    description: "Mi primer proyecto personal lanzado para todos. Plataforma web para encontrar locales que aceptan la tarjeta BAES (beneficio de alimentación) en Chile. Incluye mapa interactivo, buscador, filtros y datos actualizados de comercios reales.",
+    title: "DondeComerBAES",    description: "Mi primer proyecto personal lanzado para todos. Plataforma web para encontrar locales que aceptan la tarjeta BAES (beneficio de alimentación) en Chile. Incluye mapa interactivo, buscador, filtros y datos actualizados de comercios reales.",
     tech: ["React", "Next.js", "Supabase","Tailwind CSS"],
     status: "ACTIVO",
     demo: "https://dondecomerbaes.cl/",
@@ -100,48 +92,48 @@ export const projects = [
     featured: true
   },
   {
-    title: "Farmacia App",
-    description: "Aplicación web para encontrar farmacias disponibles en Chile, ver estadísticas y contactar farmacias de turno. Utiliza datos oficiales del Ministerio de Salud de Chile.",
+    title: "DimePiola",    description: "Plataforma de mensajes anónimos transformados por IA. Los usuarios reciben confesiones de su audiencia y generan imágenes espectaculares para Instagram y WhatsApp. Incluye filtro anti-hate con IA, 6 plantillas Pro, y acceso seguro con PIN.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "Groq AI", "Framer Motion"],
+    status: "ACTIVO",
+    demo: "https://dimepiola.com"
+  },
+  {
+    title: "RestioAPP",    description: "Sistema web moderno de carta digital y gestión de pedidos para restaurantes mediante códigos QR. Los clientes escanean, exploran el menú, personalizan productos y piden desde su móvil. El staff administra comandas, mesas y cocina en tiempo real desde un panel web. Proyecto académico — INACAP.",
+    tech: ["Next.js", "Supabase", "Tailwind CSS", "TypeScript", "Cloudflare"],
+    status: "ACADEMIC",
+    demo: "https://restioapp.gnza.dev/"
+  },
+  {
+    title: "GnzaSync",    description: "Herramienta profesional de traducción universal en tiempo real para PC, optimizada para transmisiones en vivo. Incorpora motor IA en Python, captura de sistema (Loopback), VAD, e IA local (Faster-Whisper) totalmente offline. Interfaz Glassmorphism moderna (React + Tauri) con overlay dinámico (PIP) y atajos globales.",
+    tech: ["Python", "React", "Tauri", "Faster-Whisper"],
+    status: "ACTIVO",
+    featured: true
+  },
+  {
+    title: "Farmacia App",    description: "Aplicación web para encontrar farmacias disponibles en Chile, ver estadísticas y contactar farmacias de turno. Utiliza datos oficiales del Ministerio de Salud de Chile.",
     tech: ["React", "Tailwind CSS", "Vite"],
     status: "ACTIVO",
     demo: "https://farmacias-app-chile.vercel.app/",
     repo: "https://github.com/GnzaDev/Farmacias-APP-Chile"
   },
   {
-    title: "Tinkay",
-    description: "Sistema de venta de servicios de belleza, con sistema de pagos con mercadopago y notificaciones",
+    title: "Tinkay",    description: "Sistema de venta de servicios de belleza, con sistema de pagos con mercadopago y notificaciones",
     tech: ["Nextjs", "Supabase", "Tailwind CSS", "Mercadopago"],
     status: "PRIVATE",
     repo: "https://github.com/GnzaDev/tinkay-mercadopago",
     demo: "https://tinkay.cl"
   },
   {
-    title: "StreamBot Discord",
-    description: "Bot para Discord que permite gestionar y anunciar transmisiones en vivo de Twitch y YouTube en servidores de Discord. Incluye comandos personalizados y notificaciones automáticas.",
+    title: "StreamBot Discord",    description: "Bot para Discord que permite gestionar y anunciar transmisiones en vivo de Twitch y YouTube en servidores de Discord. Incluye comandos personalizados y notificaciones automáticas.",
     tech: ["Node.js", "Discord.js", "JavaScript"],
     status: "ACTIVO",
     repo: "https://github.com/GnzaDev/StreamBotDiscord"
   },
   {
-    title: "RestioAP",
-    description: "Sistema web moderno de carta digital y gestión de pedidos para restaurantes mediante códigos QR. Los clientes escanean, exploran el menú, personalizan productos y piden desde su móvil. El staff administra comandas, mesas y cocina en tiempo real desde un panel web. Proyecto académico — INACAP.",
-    tech: ["Next.js", "Supabase", "Tailwind CSS", "TypeScript", "Cloudflare"],
-    status: "ACADEMIC",
-    demo: "https://restioapp.gnza.me/"
-  },
-  {
-    title: "DimePiola",
-    description: "Plataforma de mensajes anónimos transformados por IA. Los usuarios reciben confesiones de su audiencia y generan imágenes espectaculares para Instagram y WhatsApp. Incluye filtro anti-hate con IA, 6 plantillas Pro, y acceso seguro con PIN.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "Groq AI", "Framer Motion"],
-    status: "ACTIVO",
-    demo: "https://dimepiola.com"
-  },
-  {
-    title: "KeysBot",
-    description: "Plataforma SaaS para que dueños de tiendas de licencias digitales (Windows, Office) configuren y gestionen su propio bot de WhatsApp sin tocar código. Dashboard con React, webhooks y pagos integrados.",
+    title: "KeysBot",    description: "Plataforma SaaS para que dueños de tiendas de licencias digitales (Windows, Office) configuren y gestionen su propio bot de WhatsApp sin tocar código. Dashboard con React, webhooks y pagos integrados.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "InsForge", "Stripe"],
     status: "PRIVATE"
-  },
+  }
 ];
 
 // Actualmente aprendiendo

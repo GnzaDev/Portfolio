@@ -1,6 +1,5 @@
 import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { skills } from '../data/portfolio';
 import { TextReveal, FadeInView } from '../components';
 
@@ -68,7 +67,7 @@ export const SkillsSection: React.FC = () => {
       <div className="px-8 md:px-16 lg:px-24 mb-16">
         <div className="max-w-6xl mx-auto flex items-start gap-6 md:gap-12">
           <span className="font-mono text-sm text-[var(--text-muted)] shrink-0 mt-2">02</span>
-          <TextReveal as="h2" className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-[var(--text)] tracking-tight">
+          <TextReveal as="h2" className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-[var(--text)] tracking-tight leading-[1.1]">
             HABILIDADES
           </TextReveal>
         </div>

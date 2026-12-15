@@ -1,0 +1,128 @@
+/* A single spatial language: the signature, the menu's origin and the final curtain. */
+.portfolio-main { padding-bottom: 48px; border-radius: 0 0 40px 40px; }
+.site-brand { position: fixed; top: 38px; left: 32px; z-index: 201; color: var(--text); font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.06em; }
+.site-brand::before { content: ''; position: fixed; inset: 0 0 auto 0; height: 112px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, var(--bg) 60%, transparent); }
+.site-brand-dot { color: var(--text-secondary); margin: 0 5px; }
+.scroll-nav { position: fixed; top: 28px; right: 28px; z-index: 201; isolation: isolate; display: flex; align-items: center; padding: 4px; border-radius: 100px; }
+.scroll-nav::before { content: ''; position: absolute; inset: 0 0 0 auto; z-index: -1; width: 220px; border-radius: 100px; background: var(--bg-elevated); outline: 1px solid var(--border); outline-offset: -1px; opacity: 0; transform: scaleX(0.255); transform-origin: right; transition: transform 220ms cubic-bezier(.22,1,.36,1), opacity 150ms; pointer-events: none; }
+.scroll-nav[data-expanded="true"]::before { opacity: 1; transform: scaleX(1); }
+.scroll-nav .hamburger { position: relative; top: auto; right: auto; z-index: auto; flex: 0 0 48px; width: 48px; height: 48px; backdrop-filter: none; }
+.scroll-nav-links { position: absolute; right: 52px; top: 6px; width: 164px; opacity: 0; visibility: hidden; transform: translateX(8px); transition: transform 220ms cubic-bezier(.22,1,.36,1), opacity 120ms, visibility 0s 220ms; }
+.scroll-nav-links-inner { display: flex; align-items: center; width: 164px; padding-inline: 4px; }
+.scroll-nav-links a { display: flex; align-items: center; justify-content: center; min-height: 44px; flex: 1; border-radius: 100px; font-size: 11px; color: var(--text-secondary); }
+.scroll-nav-links a:hover, .scroll-nav-links a:focus-visible { color: var(--text); background: color-mix(in srgb, var(--text) 5%, transparent); }
+.scroll-nav[data-expanded="true"] .scroll-nav-links { opacity: 1; visibility: visible; transform: translateX(0); transition-delay: 0s; }
+.scroll-nav:has(.scroll-nav-links a:focus-visible) .scroll-nav-links { overflow: visible; }
+.hero-name-stage { width: fit-content; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 32px; position: relative; z-index: 20; }
+.hero-project-link, .hero-about-link { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-size: 12px; }
+.hero-project-link { padding: 0 20px; border-radius: 100px; color: var(--bg); background: var(--text); transition: scale 150ms cubic-bezier(.22,1,.36,1); }
+.hero-project-link:active { scale: 0.96; }
+.hero-about-link { color: var(--text-secondary); }
+.hero-about-link:hover { color: var(--text); }
+.hero-handoff-line { position: absolute; height: 1px; bottom: 0; left: 0; width: 100%; background: var(--border-hover); transform-origin: left; }
+.about-scene { overflow: clip; }
+.chapter-title { position: relative; width: fit-content; }
+.chapter-title-outline { color: transparent; -webkit-text-stroke: 1px var(--text); }
+.chapter-title-solid { position: absolute; inset: 0; color: var(--text); }
+
+/* Native dialog provides the focus trap, Escape handling and inert background. */
+.morph-menu-dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100svh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); overflow: hidden; }
+.morph-menu-dialog::backdrop { background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(4px); }
+.morph-menu-surface { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; background: var(--bg-elevated); padding: 112px 8vw 48px; overflow-y: auto; }
+.morph-menu-brand { position: absolute; top: 38px; left: 32px; font-size: 14px; letter-spacing: 0.06em; }
+.morph-menu-close { position: absolute; top: 32px; right: 32px; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 100px; background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); transition: scale 150ms; }
+.morph-menu-close:active { scale: 0.96; }
+.morph-menu-links { width: 100%; margin-block: auto; display: flex; flex-direction: column; gap: 12px; }
+.morph-menu-link { position: relative; display: flex; align-items: center; gap: 24px; font-family: var(--font-heading); font-size: clamp(2rem, 6.4vw, 6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; min-height: 48px; transition: opacity 300ms ease, filter 300ms ease, translate 420ms cubic-bezier(.22,1,.36,1); }
+.morph-menu-link:focus-visible { outline: 1px dashed var(--text-secondary); outline-offset: 6px; }
+.morph-menu-links:has(.morph-menu-link:is(:hover, :focus-visible)) .morph-menu-link:not(:is(:hover, :focus-visible)) { opacity: 0.25; filter: blur(2px); }
+.morph-menu-link:is(:hover, :focus-visible) { translate: 24px 0; }
+.mm-num { position: relative; width: 24px; flex-shrink: 0; font-size: 11px; letter-spacing: 0; font-weight: 400; color: var(--text-secondary); transition: color 200ms; }
+.mm-num::before { content: ''; position: absolute; left: -16px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--text); transform: scale(0); transition: transform 300ms cubic-bezier(.22,1,.36,1); }
+.morph-menu-link[data-active='true'] .mm-num { color: var(--text); font-weight: 700; }
+.morph-menu-link[data-active='true'] .mm-num::before { transform: scale(1); }
+.mm-label { display: inline-flex; flex-wrap: nowrap; white-space: nowrap; min-width: 0; }
+.mm-char { display: inline-block; overflow: hidden; position: relative; vertical-align: top; padding: 0.22em 0 0.08em; margin: -0.22em 0 -0.08em; }
+.mm-rise, .mm-roll { display: block; }
+.mm-roll { position: relative; transition: transform 500ms cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i) * 18ms); }
+.mm-c1 { display: block; color: var(--text-secondary); transition: color 300ms; }
+.morph-menu-link[data-active='true'] .mm-c1 { color: var(--text); }
+.mm-c2 { position: absolute; left: 0; top: 135%; display: block; color: transparent; -webkit-text-stroke: 1px var(--text); }
+.morph-menu-link:is(:hover, :focus-visible) .mm-roll { transform: translateY(-135%); }
+.mm-end { margin-left: auto; display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.mm-hint { font-size: 11px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; color: var(--text-secondary); opacity: 0; translate: 16px 0; transition: opacity 250ms, translate 400ms cubic-bezier(.22,1,.36,1); }
+.morph-menu-link:is(:hover, :focus-visible) .mm-hint { opacity: 1; translate: 0 0; }
+.mm-end svg { flex-shrink: 0; width: clamp(20px, 3vw, 40px); height: auto; opacity: 0.45; transition: rotate 380ms cubic-bezier(.22,1,.36,1), translate 380ms cubic-bezier(.22,1,.36,1), opacity 150ms; }
+.morph-menu-link:is(:hover, :focus-visible) .mm-end svg { rotate: 45deg; translate: 6px 0; opacity: 1; }
+.morph-menu-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 32px; margin-top: 32px; border-top: 1px solid var(--border-hover); font-size: 12px; color: var(--text-secondary); }
+.morph-menu-footer a { display: inline-flex; align-items: center; gap: 16px; color: var(--text); }
+.mm-email-text { position: relative; padding-bottom: 2px; }
+.mm-email-text::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 400ms cubic-bezier(.22,1,.36,1); }
+.morph-menu-footer a:is(:hover, :focus-visible) .mm-email-text::after { transform: scaleX(1); transform-origin: left; }
+
+/* The contact stage overlaps exactly one viewport of the main document. */
+.contact-stage { position: relative; z-index: 0; margin-top: -100svh; height: 200svh; }
+.contact-panel { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: var(--bg-elevated); padding: 104px 6vw 48px; overflow: hidden; }
+.contact-topline { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.contact-topline > span { color: var(--text-secondary); font-size: 10px; letter-spacing: 0.06em; }
+.contact-center { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.contact-title { display: flex; flex-direction: column; align-items: center; font-size: clamp(5rem, min(13vw, 18svh), 13rem); line-height: 0.85; font-weight: 800; letter-spacing: -0.04em; }
+.contact-title-line { display: flex; align-items: center; padding: 4px 0; }
+.contact-glyph { display: inline-block; flex-shrink: 0; }
+.contact-title-outline { color: transparent; -webkit-text-stroke: 1px var(--text); letter-spacing: 0; gap: 0.015em; }
+.contact-title-arrow { width: 0.8em; height: 0.8em; margin-left: 0.08em; }
+.contact-intro { text-align: center; }
+.contact-intro p { max-width: 31rem; font-size: clamp(13px, 1.2vw, 17px); line-height: 1.6; color: var(--text-secondary); margin-bottom: 24px; }
+.contact-email > span:last-child { display: inline-flex; align-items: center; gap: 12px; }
+.contact-bottom { width: 100%; }
+.contact-reveal-line { height: 1px; background: var(--border-hover); transform-origin: left; margin-bottom: 24px; }
+.contact-bottom-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-inline: 24px; }
+.contact-socials { display: flex; gap: 24px; }
+.contact-socials a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-family: var(--font-heading); font-size: 20px; font-weight: 500; }
+.contact-credits { display: flex; flex-direction: column; align-items: end; gap: 8px; color: var(--text-secondary); font-size: 9px; }
+@media (max-width: 767px) {
+  .portfolio-main { padding-bottom: 24px; border-radius: 0 0 24px 24px; }
+  .hero-scene { min-height: 100svh; padding-bottom: 72px; }
+  .hero-actions { gap: 16px; margin-top: 24px; }
+  .site-brand { left: 24px; top: 40px; font-size: 12px; }
+  .scroll-nav { top: 20px; right: 20px; }
+  .scroll-nav .scroll-nav-links { display: none; }
+  .scroll-nav::before { display: none; }
+  body .hamburger { width: 48px; height: 48px; }
+  .morph-menu-surface { padding: 112px 32px 40px; }
+  .morph-menu-close { top: 24px; right: 24px; }
+  .morph-menu-brand { top: 40px; left: 32px; font-size: 12px; }
+  .morph-menu-link { gap: 12px; font-size: clamp(1.4rem, 7vw, 2rem); }
+  .morph-menu-link:is(:hover, :focus-visible) { translate: 10px 0; }
+  .mm-hint { display: none; }
+  .mm-num::before { left: -12px; width: 5px; height: 5px; margin-top: -2.5px; }
+  .morph-menu-links { gap: 16px; }
+  .morph-menu-footer { font-size: 11px; }
+  .morph-menu-footer > span { display: none; }
+  .contact-panel { padding: 104px 24px 88px; gap: 24px; }
+  .contact-topline { align-items: start; gap: 12px; padding: 0; }
+  .contact-topline > div { font-size: 9px; }
+  .contact-topline > span { font-size: 9px; }
+  .contact-title { font-size: clamp(4rem, 22vw, 6rem); }
+  .contact-center { gap: 24px; }
+  .contact-intro p { font-size: 13px; }
+  .contact-bottom-row { flex-direction: column; align-items: start; gap: 16px; padding: 0; }
+  .contact-socials { gap: 24px; }
+  .contact-socials a { font-size: 18px; }
+  .contact-credits { align-items: start; font-size: 8px; }
+  .contact-reveal-line { margin-bottom: 12px; }
+}
+@media (max-height: 699px), (prefers-reduced-motion: reduce) {
+  .contact-stage { margin-top: 0; height: auto; }
+  .contact-panel { position: relative; height: auto; min-height: 100svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-name-stage { transform: none !important; opacity: 1 !important; }
+  .morph-menu-link, .mm-roll, .mm-hint, .mm-end svg, .mm-email-text::after { transition: none; }
+  .morph-menu-link:is(:hover, :focus-visible) { translate: none; }
+  .morph-menu-links:has(.morph-menu-link:is(:hover, :focus-visible)) .morph-menu-link:not(:is(:hover, :focus-visible)) { filter: none; }
+  .morph-menu-link:is(:hover, :focus-visible) .mm-roll { transform: none; }
+  .morph-menu-link:is(:hover, :focus-visible) .mm-end svg { rotate: none; translate: none; }
+  .hero-project-link:active, .morph-menu-close:active { scale: 1; }
+}

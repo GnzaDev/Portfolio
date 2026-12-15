@@ -11,12 +11,12 @@ export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    // Initialize Lenis
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // easeOutQuart
-      direction: 'vertical',
-      gestureDirection: 'vertical',
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
       smoothWheel: true,
     });
     
@@ -25,16 +25,24 @@ export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
     // Sync Lenis with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
 
     gsap.ticker.lagSmoothing(0);
 
+    const handleMenu = (event: Event) => {
+      if ((event as CustomEvent<boolean>).detail) lenis.stop();
+      else lenis.start();
+    };
+    window.addEventListener('portfolio:menu', handleMenu);
+
     return () => {
       // Cleanup
+      window.removeEventListener('portfolio:menu', handleMenu);
+      gsap.ticker.remove(tick);
+      lenis.off('scroll', ScrollTrigger.update);
       lenis.destroy();
-      gsap.ticker.remove((time) => lenis.raf(time * 1000));
+      lenisRef.current = null;
     };
   }, []);
 
