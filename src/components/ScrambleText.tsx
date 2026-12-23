@@ -16,7 +16,8 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({
   triggerOnHover = false,
 }) => {
   const [displayText, setDisplayText] = useState(text);
-  const [hasTriggered, setHasTriggered] = useState(false);
+  // A ref, not state: a re-render here would run the effect cleanup and stop the animation.
+  const hasTriggeredRef = useRef(false);
   const elementRef = useRef<HTMLSpanElement>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -46,7 +47,7 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({
 
   // Scroll-trigger based initial scramble
   useEffect(() => {
-    if (triggerOnHover || hasTriggered) return;
+    if (triggerOnHover || hasTriggeredRef.current) return;
 
     const el = elementRef.current;
     if (!el) return;
@@ -55,7 +56,7 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({
       ([entry]) => {
         if (entry.isIntersecting) {
           scramble();
-          setHasTriggered(true);
+          hasTriggeredRef.current = true;
           observer.disconnect();
         }
       },
@@ -68,7 +69,7 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({
       observer.disconnect();
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [scramble, triggerOnHover, hasTriggered]);
+  }, [scramble, triggerOnHover]);
 
   const handleMouseEnter = useCallback(() => {
     if (triggerOnHover) scramble();
