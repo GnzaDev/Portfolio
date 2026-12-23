@@ -5,7 +5,7 @@ La versión local mantiene la identidad tipográfica, las letras interactivas y 
 ## Comportamiento acordado
 
 - Entrada directa: secuencia breve de letras, sin contador ni pantalla de carga.
-- Proyectos sin imágenes: icono, título, descripción, tecnologías y enlaces. El indicador solo muestra flechas y posición.
+- Proyectos con web pública: capturas reales (`public/projects`) en primer plano, recortadas por la tarjeta y con un ángulo por proyecto (`iso`, `tilt`, `stack`). El resto, sin imagen. Todos: icono, título, descripción, tecnologías y enlaces. El indicador solo muestra flechas y posición.
 - Escritorio: tras salir de la portada, subir muestra Proyectos y Contacto junto al menú; bajar recoge los enlaces. El foco de teclado no se oculta.
 - Móvil: solo botón de menú. El diálogo nativo contiene todas las secciones.
 - Contacto reserva 104px superiores para no cruzarse con la cabecera fija.

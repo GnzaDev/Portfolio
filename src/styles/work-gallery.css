@@ -110,6 +110,41 @@
 .theme-control--inline { position: relative; inset: auto; z-index: auto; box-shadow: none; flex: 0 0 auto; }
 @media (prefers-reduced-motion: reduce) { .theme-control:active { scale: 1; } }
 
+/* Interface close-ups built from real captures, cropped by the card. */
+.work-shot { position: relative; z-index: 1; height: 68vw; perspective: 1800px; pointer-events: none; }
+.work-shot-rig { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 900ms cubic-bezier(.22,1,.36,1); }
+.work-shot img { position: absolute; display: block; max-width: none; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px #ffffff1f, 0 40px 80px -20px #000000b3; transition: transform 900ms cubic-bezier(.22,1,.36,1); }
+:root[data-theme="light"] .work-shot img { box-shadow: 0 0 0 1px #0000001a, 0 32px 60px -20px #00000059; }
+/* The mockup replaces the giant index number. */
+.work-card--shot .work-number { display: none; }
+/* On phones the mockup sits above the text: crop it and fade it out before the meta row. */
+@media (max-width: 767px) { .work-shot { overflow: hidden; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); } }
+/* iso: the main screen floats over a dimmed one on a steep plane. */
+.work-shot--iso .work-shot-rig { transform: rotateX(42deg) rotateZ(-26deg); }
+.work-shot--iso .work-shot-main { top: 26%; left: 24%; width: 112%; transform: translateZ(60px); }
+.work-shot--iso .work-shot-extra { top: -26%; left: 20%; width: 112%; filter: brightness(0.55); }
+:root[data-theme="light"] .work-shot--iso .work-shot-extra { filter: brightness(0.85); }
+/* tilt: a single screen, slightly rotated. */
+.work-shot--tilt .work-shot-main { top: 15%; left: 14%; width: 118%; transform: rotate(-8deg); transform-origin: 0 0; margin-top: 8%; }
+/* stack: a flat screen with a detail panel in front. */
+.work-shot--stack .work-shot-main { top: 13%; left: 24%; width: 112%; }
+.work-shot--stack .work-shot-extra { top: 36%; left: 8%; width: 42%; }
+@media (min-width: 768px) {
+  .work-card--shot { min-height: 480px; }
+  .work-card--shot .work-shot { position: absolute; inset: 0 0 0 auto; width: 54%; height: auto; }
+  /* The mockup takes the right end of the meta row. */
+  .work-card--shot .work-card-meta { justify-content: flex-start; gap: 24px; }
+  .work-card--shot .work-copy { z-index: 2; min-height: inherit; }
+  .work-card--shot .work-copy > :not(.work-card-meta) { max-width: 45%; }
+  .work-card--shot .work-copy h3 { font-size: clamp(2rem, min(3.4vw, 9svh), 6rem); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-card:hover .work-shot--iso .work-shot-rig { transform: rotateX(34deg) rotateZ(-20deg); }
+  .work-card:hover .work-shot--tilt .work-shot-main { transform: rotate(-5deg); }
+  .work-card:hover .work-shot--stack .work-shot-extra { transform: translateY(-14px); }
+}
+@media (prefers-reduced-motion: reduce) { .work-shot-rig, .work-shot img { transition: none; } }
+
 /* Animated primary CTA: idle shine invites the click; label rolls and arrow swaps on hover (monochrome). */
 .work-button-primary { position: relative; overflow: hidden; isolation: isolate; padding-right: 10px; transition: scale 150ms cubic-bezier(.22,1,.36,1), box-shadow 300ms; }
 .work-button-primary::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--bg) 22%, transparent) 50%, transparent 65%); transform: translateX(-120%); animation: wb-shine 3.6s cubic-bezier(.22,1,.36,1) infinite; }

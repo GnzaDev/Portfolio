@@ -1,3 +1,5 @@
+import type { ProjectShot } from '../components/ProjectMockup';
+
 // Portfolio Data - Cambia aquí tu información personal
 
 export const personalInfo = {
@@ -98,12 +100,24 @@ export const experience = [
 
 
 
-export const projects = [
+interface Project {
+  title: string;
+  description: string;
+  tech: string[];
+  status: "PRODUCTION" | "ACADEMIC" | "HOBBY" | "PRIVATE";
+  demo?: string;
+  repo?: string;
+  shot?: ProjectShot;
+  featured?: boolean;
+}
+
+export const projects: Project[] = [
   {
     title: "DondeComerBAES",    description: "Mi primer proyecto personal lanzado para todos. Plataforma web para encontrar locales que aceptan la tarjeta BAES (beneficio de alimentación) en Chile. Incluye mapa interactivo, buscador, filtros y datos actualizados de comercios reales.",
     tech: ["React", "Next.js", "Supabase","Tailwind CSS"],
     status: "PRODUCTION",
     demo: "https://dondecomerbaes.cl/",
+    shot: { name: "dondecomerbaes", layout: "iso" },
     repo: "https://github.com/GnzaDev/DondeComerBAES",
     featured: true
   },
@@ -111,19 +125,22 @@ export const projects = [
     title: "DimePiola",    description: "Plataforma de mensajes anónimos transformados por IA. Los usuarios reciben confesiones de su audiencia y generan imágenes espectaculares para Instagram y WhatsApp. Incluye filtro anti-hate con IA, 6 plantillas Pro, y acceso seguro con PIN.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "Groq AI", "Framer Motion"],
     status: "PRODUCTION",
-    demo: "https://dimepiola.com"
+    demo: "https://dimepiola.com",
+    shot: { name: "dimepiola", layout: "tilt" }
   },
   {
     title: "Tinkay",    description: "Sitio web de un centro de estética y kinesiología en Rancagua, con catálogo de servicios y precios. Backend y base de datos en Supabase.",
     tech: ["Next.js", "Supabase", "Tailwind CSS"],
     status: "PRODUCTION",
-    demo: "https://tinkay.cl"
+    demo: "https://tinkay.cl",
+    shot: { name: "tinkay", layout: "stack" }
   },
   {
     title: "RestioAPP",    description: "Sistema web moderno de carta digital y gestión de pedidos para restaurantes mediante códigos QR. Los clientes escanean, exploran el menú, personalizan productos y piden desde su móvil. El staff administra comandas, mesas y cocina en tiempo real desde un panel web. Proyecto académico — INACAP.",
     tech: ["Next.js", "Supabase", "Tailwind CSS", "TypeScript", "Cloudflare"],
     status: "ACADEMIC",
-    demo: "https://restioapp.gnza.dev/"
+    demo: "https://restioapp.gnza.dev/",
+    shot: { name: "restioapp", layout: "iso" }
   },
   {
     title: "GnzaSync",    description: "Herramienta profesional de traducción universal en tiempo real para PC, optimizada para transmisiones en vivo. Incorpora motor IA en Python, captura de sistema (Loopback), VAD, e IA local (Faster-Whisper) totalmente offline. Interfaz Glassmorphism moderna (React + Tauri) con overlay dinámico (PIP) y atajos globales.",
@@ -136,6 +153,7 @@ export const projects = [
     tech: ["React", "Tailwind CSS", "Vite"],
     status: "HOBBY",
     demo: "https://farmacias-app-chile.vercel.app/",
+    shot: { name: "farmacias", layout: "tilt" },
     repo: "https://github.com/GnzaDev/Farmacias-APP-Chile"
   },
   {

@@ -5,6 +5,7 @@ import { SplitText } from 'gsap/SplitText';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, LockKeyhole, AudioLines, MapPin, Pill, Sparkles, Radio, Utensils, MessagesSquare, KeyRound, Code2 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { projects } from '../data/portfolio';
+import { ProjectMockup } from '../components/ProjectMockup';
 
 const projectIcons: Record<string, LucideIcon> = {
   GnzaSync: AudioLines, DondeComerBAES: MapPin, 'Farmacia App': Pill, Tinkay: Sparkles,
@@ -67,6 +68,11 @@ export const ProjectsSection = () => {
         gsap.fromTo(dim, { opacity: 0 }, { opacity: 0.55, ease: 'none', immediateRender: false, scrollTrigger: { ...enter, start: rest, end: 'right left', scrub: true } });
         // Outline number lags behind the card (slower parallax).
         gsap.fromTo(number, { xPercent: -14 }, { xPercent: 14, ease: 'none', scrollTrigger: { ...enter, start: 'left right', end: 'right left', scrub: true } });
+        // The mockup glides in further than its card, which adds depth.
+        const shot = card.querySelector('.work-shot');
+        if (shot && i > 0) {
+          gsap.fromTo(shot, { x: 220, y: 60 }, { x: 0, y: 0, ease: 'none', scrollTrigger: { ...enter, start: 'left right', end: rest, scrub: true } });
+        }
         // Clip-path wipe as the card enters (the first card starts revealed).
         if (i > 0) {
           gsap.fromTo(copy,
@@ -158,9 +164,10 @@ export const ProjectsSection = () => {
         {projects.map((project, i) => {
           const Icon = projectIcons[project.title] ?? Code2;
           return (
-          <article key={project.title} id={`project-${i}`} className="work-card" aria-labelledby={`project-title-${i}`} onFocusCapture={() => { if (triggerRef.current && active !== i) goToProject(i); }}>
+          <article key={project.title} id={`project-${i}`} className={`work-card${project.shot ? ' work-card--shot' : ''}`} aria-labelledby={`project-title-${i}`} onFocusCapture={() => { if (triggerRef.current && active !== i) goToProject(i); }}>
             <span className="work-glow" aria-hidden="true" />
             <svg className="work-number font-heading" viewBox="0 0 420 260" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><text x="420" y="240" textAnchor="end">{String(i + 1).padStart(2, '0')}</text></svg>
+            {project.shot && <ProjectMockup shot={project.shot} title={project.title} />}
             <div className="work-copy">
               <div className="work-card-meta font-mono">
                 <span>{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
