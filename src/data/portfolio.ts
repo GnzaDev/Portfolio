@@ -24,7 +24,6 @@ Abierto a nuevas oportunidades y desafíos.`,
 export const stats = [
   { label: "PROYECTOS", value: "7+ EN PRODUCCIÓN" },
   { label: "STACK", value: "REACT/NEXT.JS" },
-  { label: "FRONTEND", value: "DESDE 2024" },
   { label: "UBICACIÓN", value: "CHILE" }
 ];
 
