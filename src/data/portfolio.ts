@@ -22,7 +22,7 @@ Abierto a nuevas oportunidades y desafíos.`,
 
 
 export const stats = [
-  { label: "PROYECTOS", value: "7+ EN PRODUCCIÓN" },
+  { label: "PROYECTOS", value: "8 DESARROLLADOS" },
   { label: "STACK", value: "REACT/NEXT.JS" },
   { label: "UBICACIÓN", value: "CHILE" }
 ];
@@ -85,7 +85,7 @@ export const experience = [
   },
   {
     position: "Desarrollador Frontend",
-    company: "Proyectos Freelance / Personales",
+    company: "Proyectos personales y freelance",
     period: "2024 - Presente",
     responsibilities: [
       "Desarrollo de aplicaciones web con React y Next.js.",
