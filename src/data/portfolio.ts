@@ -128,24 +128,24 @@ export const projects = [
   {
     title: "GnzaSync",    description: "Herramienta profesional de traducción universal en tiempo real para PC, optimizada para transmisiones en vivo. Incorpora motor IA en Python, captura de sistema (Loopback), VAD, e IA local (Faster-Whisper) totalmente offline. Interfaz Glassmorphism moderna (React + Tauri) con overlay dinámico (PIP) y atajos globales.",
     tech: ["Python", "React", "Tauri", "Faster-Whisper"],
-    status: "PRACTICE",
+    status: "HOBBY",
     featured: true
   },
   {
     title: "Farmacia App",    description: "Aplicación web para encontrar farmacias disponibles en Chile, ver estadísticas y contactar farmacias de turno. Utiliza datos oficiales del Ministerio de Salud de Chile.",
     tech: ["React", "Tailwind CSS", "Vite"],
-    status: "PRACTICE",
+    status: "HOBBY",
     demo: "https://farmacias-app-chile.vercel.app/",
     repo: "https://github.com/GnzaDev/Farmacias-APP-Chile"
   },
   {
     title: "StreamBot Discord",    description: "Bot para Discord que permite gestionar y anunciar transmisiones en vivo de Twitch y YouTube en servidores de Discord. Incluye comandos personalizados y notificaciones automáticas.",
     tech: ["Node.js", "Discord.js", "JavaScript"],
-    status: "PRACTICE",
+    status: "HOBBY",
     repo: "https://github.com/GnzaDev/StreamBotDiscord"
   },
   {
-    title: "KeysBot",    description: "Plataforma SaaS para que dueños de tiendas de licencias digitales (Windows, Office) configuren y gestionen su propio bot de WhatsApp sin tocar código. Dashboard con React y webhooks. Proyecto de práctica.",
+    title: "KeysBot",    description: "Plataforma SaaS para que dueños de tiendas de licencias digitales (Windows, Office) configuren y gestionen su propio bot de WhatsApp sin tocar código. Dashboard con React y webhooks. Proyecto hecho por hobby.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "InsForge"],
     status: "PRIVATE"
   }
