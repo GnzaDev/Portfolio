@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Award, BriefcaseBusiness, GraduationCap } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { experience, education, certifications } from '../data/portfolio';
 import { TextReveal } from '../components';
 
@@ -36,9 +38,26 @@ const educationEntries: TimelineEntry[] = education.map(edu => ({
   body: <p>{edu.description}</p>,
 }));
 
-const TimelineGroup = ({ label, entries }: { label: string; entries: TimelineEntry[] }) => (
-  <div className="timeline-group">
-    <h3 className="timeline-group-label font-mono">{label}</h3>
+interface GroupHeaderProps {
+  label: string;
+  count: string;
+  icon: LucideIcon;
+}
+
+// Sticks beside the entries on desktop so the current category is always visible.
+const GroupHeader = ({ label, count, icon: Icon }: GroupHeaderProps) => (
+  <div className="timeline-group-aside">
+    <div className="timeline-group-header">
+      <Icon className="timeline-group-icon" strokeWidth={1.3} aria-hidden="true" />
+      <h3 className="timeline-group-label font-heading">{label}</h3>
+      <p className="timeline-group-count font-mono">{count}</p>
+    </div>
+  </div>
+);
+
+const TimelineGroup = ({ entries, variant, ...header }: GroupHeaderProps & { entries: TimelineEntry[]; variant: 'work' | 'education' }) => (
+  <div className={`timeline-group timeline-group--${variant}`}>
+    <GroupHeader {...header} />
     {entries.map(entry => (
       <article key={entry.title} className="timeline-entry">
         <span className="timeline-dot" aria-hidden="true" />
@@ -104,10 +123,10 @@ export const ExperienceSection: React.FC = () => {
         <div ref={trackRef} className="timeline w-full lg:w-2/3 lg:ml-auto pb-16">
           <span className="timeline-rail" aria-hidden="true" />
           <span className="timeline-progress" aria-hidden="true" />
-          <TimelineGroup label="Work" entries={workEntries} />
-          <TimelineGroup label="Education" entries={educationEntries} />
+          <TimelineGroup variant="work" label="Trabajo" count={`${workEntries.length} experiencias`} icon={BriefcaseBusiness} entries={workEntries} />
+          <TimelineGroup variant="education" label="Educación" count={`${educationEntries.length} títulos`} icon={GraduationCap} entries={educationEntries} />
           <div className="timeline-group">
-            <h3 className="timeline-group-label font-mono">Certifications — INACAP</h3>
+            <GroupHeader label="Certificaciones" count={`${certifications.length} · INACAP`} icon={Award} />
             <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-[var(--text-secondary)]">
               {certifications.map(cert => (
                 <li key={cert} className="flex items-start gap-4">
