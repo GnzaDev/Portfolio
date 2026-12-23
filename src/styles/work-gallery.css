@@ -56,7 +56,9 @@
   .work-heading h2 { font-size: clamp(2.3rem, 4.5vw, 5rem); }
   .work-track { flex-direction: row; width: max-content; gap: 4vw; padding: 0 22vw 0 6vw; margin-top: 32px; }
   .work-stage { perspective: 1600px; }
-  .work-track { transform-style: preserve-3d; }
+  /* Rotated cards sit partly behind the track plane in 3D: let clicks through to them. */
+  .work-track { transform-style: preserve-3d; pointer-events: none; }
+  .work-card { pointer-events: auto; }
   .work-number text { stroke-dasharray: 2000; }
   .work-card { will-change: transform; flex: 0 0 72vw; width: 72vw; height: clamp(500px, 67svh, 720px); }
   .work-navigation { z-index: 2; position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; width: min(560px, 70vw); }

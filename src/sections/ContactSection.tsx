@@ -22,6 +22,7 @@ export const ContactSection = () => {
       const stage = stageRef.current;
       if (!stage) return;
       const split = SplitText.create('.contact-word', { type: 'chars', mask: 'chars', charsClass: 'contact-glyph' });
+      split.masks.forEach(mask => mask.classList.add('contact-glyph-mask'));
 
       // Contact is a normal full-viewport section: everything assembles while it scrolls into view,
       // in reading order (title, text, actions, then the dot-matrix name).
@@ -36,16 +37,17 @@ export const ContactSection = () => {
     return () => media.revert();
   }, []);
 
+  // Hover moves the masks, never the glyphs: overwriting the glyph tweens would freeze the scroll reveal midway.
   const moveLetters = (event: React.PointerEvent<HTMLHeadingElement>) => {
     if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    titleRef.current?.querySelectorAll('.contact-glyph').forEach(letter => {
+    titleRef.current?.querySelectorAll('.contact-glyph-mask').forEach(letter => {
       const box = letter.getBoundingClientRect();
       const influence = Math.max(0, 1 - Math.abs(event.clientX - box.left - box.width / 2) / 200);
       gsap.to(letter, { y: -12 * influence, rotate: 3 * influence, duration: 0.3, ease: 'power3.out', overwrite: true });
     });
   };
   const resetLetters = () => {
-    if (titleRef.current) gsap.to(titleRef.current.querySelectorAll('.contact-glyph'), { y: 0, rotate: 0, duration: 0.5, ease: 'power3.out', overwrite: true });
+    if (titleRef.current) gsap.to(titleRef.current.querySelectorAll('.contact-glyph-mask'), { y: 0, rotate: 0, duration: 0.5, ease: 'power3.out', overwrite: true });
   };
 
   const copyEmail = async () => {

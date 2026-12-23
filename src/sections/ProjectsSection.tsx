@@ -32,6 +32,9 @@ export const ProjectsSection = () => {
         scrollTrigger: {
           trigger: section, start: 'top top', end: () => `+=${distance()}`,
           pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true,
+          // Declaring a priority makes GSAP sort triggers by page position on refresh. Without it, crossing the
+          // breakpoint recreates this pin last and the Contact zoom gets pinned on top of the projects.
+          refreshPriority: 0,
           onUpdate: self => {
             if (barRef.current) gsap.set(barRef.current, { scaleX: self.progress });
             setActive(Math.round(self.progress * (projects.length - 1)));

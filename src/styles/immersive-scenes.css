@@ -75,6 +75,8 @@
 .contact-left { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .contact-title { font-size: clamp(3rem, 7vw, 7rem); line-height: 0.9; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
 .contact-glyph { display: inline-block; flex-shrink: 0; }
+/* Negative tracking makes the glyph boxes narrower than the ink: widen the mask without shifting the layout. */
+.contact-glyph-mask { padding: 0.06em; margin: -0.06em; }
 .contact-title-work { color: var(--text); }
 .contact-title-lets { --lets-mix: 0; color: color-mix(in srgb, var(--text-secondary) calc(var(--lets-mix) * 1%), var(--text-muted)); }
 .contact-word { display: inline-block; }

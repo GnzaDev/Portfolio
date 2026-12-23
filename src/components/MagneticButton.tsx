@@ -60,13 +60,9 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
     };
 
     const handleMouseLeave = (e: MouseEvent) => {
-      // Reset magnetic
-      gsap.to(btn, {
-        x: 0,
-        y: 0,
-        duration: 0.7,
-        ease: 'elastic.out(1, 0.3)',
-      });
+      // Reset through the same quickTo tweens: a separate tween would be overridden by them.
+      xTo(0);
+      yTo(0);
 
       // Deflate fill out to the mouse exit point
       const rect = btn.getBoundingClientRect();
