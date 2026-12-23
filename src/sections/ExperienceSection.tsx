@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { experience, education } from '../data/portfolio';
+import { experience, education, certifications } from '../data/portfolio';
 import { TextReveal } from '../components';
 
 interface TimelineEntry {
@@ -11,7 +11,7 @@ interface TimelineEntry {
   body: React.ReactNode;
 }
 
-const startYear = (period: string) => period.split(/\s*[-–]\s*/)[0];
+const startYear = (period: string) => period.match(/\d{4}/)?.[0] ?? period;
 
 const workEntries: TimelineEntry[] = experience.map(exp => ({
   period: exp.period,
@@ -106,6 +106,17 @@ export const ExperienceSection: React.FC = () => {
           <span className="timeline-progress" aria-hidden="true" />
           <TimelineGroup label="Work" entries={workEntries} />
           <TimelineGroup label="Education" entries={educationEntries} />
+          <div className="timeline-group">
+            <h3 className="timeline-group-label font-mono">Certifications — INACAP</h3>
+            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-[var(--text-secondary)]">
+              {certifications.map(cert => (
+                <li key={cert} className="flex items-start gap-4">
+                  <span className="timeline-bullet mt-1.5 text-xs" aria-hidden="true">+</span>
+                  {cert}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

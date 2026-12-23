@@ -3,7 +3,7 @@
 export const personalInfo = {
   name: "GONZALO",
   title: "DESARROLLADOR DE SOFTWARE",
-  subtitle: "Ingeniero en Informática — INACAP",
+  subtitle: "Egresado de Ingeniería en Informática — INACAP",
   tagline: "Construyendo el futuro, una línea de código a la vez",
   email: "bustamantegonzalo208@gmail.com",
   github: "https://github.com/GnzaDev",
@@ -13,8 +13,7 @@ export const personalInfo = {
 };
 
 export const about = {
-  description: `Egresado de Técnico Analista Programador (2023-2024).
-Ingeniero en Informática titulado de INACAP.
+  description: `Egresado de Ingeniería en Informática y de Analista Programador en INACAP.
 Especializado en frontend con React, Next.js y TypeScript.
 Expandiendo a full-stack y mobile con React Native y Expo.
 Abierto a nuevas oportunidades y desafíos.`,
@@ -32,7 +31,7 @@ export const stats = [
 export const skills = [
   {
     category: "Front-End",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML5", "CSS3", "GSAP", "Framer Motion"]
+    skills: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML5", "CSS3", "GSAP", "Framer Motion"]
   },
   {
     category: "Back-End",
@@ -51,22 +50,40 @@ export const skills = [
 
 export const education = [
   {
-    degree: "Técnico Analista Programador",
-    institution: "Instituto Profesional INACAP",
-    period: "2023 - 2024",
-    description: "Formación en programación, fundamentos de software y bases de datos."
-  },
-  {
     degree: "Ingeniería en Informática",
     institution: "Instituto Profesional INACAP",
-    period: "2024 - 2026",
+    period: "2025 - 2026",
     description:
-      "Formación profesional en desarrollo de software, arquitectura de sistemas, web y aplicaciones móviles."
+      "Egresado (continuidad de estudios). Formación profesional en desarrollo de software, arquitectura de sistemas, web y aplicaciones móviles."
+  },
+  {
+    degree: "Analista Programador",
+    institution: "Instituto Profesional INACAP",
+    period: "2023 - 2024",
+    description: "Egresado. Formación en programación, fundamentos de software y bases de datos."
   }
 ];
 
 
 export const experience = [
+  {
+    position: "Soporte y atención al cliente",
+    company: "Softpro.cl",
+    period: "Julio 2026",
+    responsibilities: [
+      "Respuesta a consultas de clientes mediante WhatsApp.",
+      "Soporte a clientes por WhatsApp sobre los servicios de la empresa."
+    ]
+  },
+  {
+    position: "Desarrollador web freelance",
+    company: "Tinkay.cl",
+    period: "Diciembre 2025 - Febrero 2026",
+    responsibilities: [
+      "Desarrollo desde cero del sitio web de un centro de estética, con catálogo de servicios y precios.",
+      "Diseño de la interfaz con Next.js y Tailwind CSS, y desarrollo del backend y la base de datos con Supabase."
+    ]
+  },
   {
     position: "Desarrollador Frontend",
     company: "Proyectos Freelance / Personales",
@@ -117,8 +134,8 @@ export const projects = [
     repo: "https://github.com/GnzaDev/Farmacias-APP-Chile"
   },
   {
-    title: "Tinkay",    description: "Sistema de venta de servicios de belleza, con sistema de pagos con mercadopago y notificaciones",
-    tech: ["Nextjs", "Supabase", "Tailwind CSS", "Mercadopago"],
+    title: "Tinkay",    description: "Sitio web de un centro de estética y kinesiología en Rancagua, con catálogo de servicios y precios. Backend y base de datos en Supabase.",
+    tech: ["Next.js", "Supabase", "Tailwind CSS"],
     status: "PRIVATE",
     repo: "https://github.com/GnzaDev/tinkay-mercadopago",
     demo: "https://tinkay.cl"
@@ -154,13 +171,14 @@ export const interests = [
   "Gaming"
 ];
 
-// Logros o certificaciones (opcional)
-export const achievements = [
-  {
-    title: "Título Técnico",
-    description: "Técnico Analista Programador, INACAP",
-    year: "2024"
-  }
+// Certificaciones otorgadas por INACAP
+export const certifications = [
+  "Arquitectura en la nube",
+  "Desarrollador Full Stack",
+  "Desarrollo básico de aplicaciones",
+  "Diseño y gestión de bases de datos",
+  "Diseño de sistemas ágiles",
+  "Soporte computacional"
 ];
 
 // Servicios que ofreces (opcional)
@@ -198,7 +216,7 @@ export const socialLinks = {
   github: "https://github.com/GnzaDev",
   linkedin: "https://linkedin.com/in/gonzalo-bustamante",
   twitter: "",
-  portfolio: "https://portfolio.gnza.me",
+  portfolio: "https://portfolio.gnza.dev",
   blog: ""
 };
 
