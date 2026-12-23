@@ -22,7 +22,7 @@ Abierto a nuevas oportunidades y desafíos.`,
 
 
 export const stats = [
-  { label: "PROYECTOS", value: "8 DESARROLLADOS" },
+  { label: "PROYECTOS", value: "3 EN PRODUCCIÓN" },
   { label: "STACK", value: "REACT/NEXT.JS" },
   { label: "UBICACIÓN", value: "CHILE" }
 ];
@@ -102,7 +102,7 @@ export const projects = [
   {
     title: "DondeComerBAES",    description: "Mi primer proyecto personal lanzado para todos. Plataforma web para encontrar locales que aceptan la tarjeta BAES (beneficio de alimentación) en Chile. Incluye mapa interactivo, buscador, filtros y datos actualizados de comercios reales.",
     tech: ["React", "Next.js", "Supabase","Tailwind CSS"],
-    status: "ACTIVO",
+    status: "PRODUCTION",
     demo: "https://dondecomerbaes.cl/",
     repo: "https://github.com/GnzaDev/DondeComerBAES",
     featured: true
@@ -110,8 +110,14 @@ export const projects = [
   {
     title: "DimePiola",    description: "Plataforma de mensajes anónimos transformados por IA. Los usuarios reciben confesiones de su audiencia y generan imágenes espectaculares para Instagram y WhatsApp. Incluye filtro anti-hate con IA, 6 plantillas Pro, y acceso seguro con PIN.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "Groq AI", "Framer Motion"],
-    status: "ACTIVO",
+    status: "PRODUCTION",
     demo: "https://dimepiola.com"
+  },
+  {
+    title: "Tinkay",    description: "Sitio web de un centro de estética y kinesiología en Rancagua, con catálogo de servicios y precios. Backend y base de datos en Supabase.",
+    tech: ["Next.js", "Supabase", "Tailwind CSS"],
+    status: "PRODUCTION",
+    demo: "https://tinkay.cl"
   },
   {
     title: "RestioAPP",    description: "Sistema web moderno de carta digital y gestión de pedidos para restaurantes mediante códigos QR. Los clientes escanean, exploran el menú, personalizan productos y piden desde su móvil. El staff administra comandas, mesas y cocina en tiempo real desde un panel web. Proyecto académico — INACAP.",
@@ -122,30 +128,24 @@ export const projects = [
   {
     title: "GnzaSync",    description: "Herramienta profesional de traducción universal en tiempo real para PC, optimizada para transmisiones en vivo. Incorpora motor IA en Python, captura de sistema (Loopback), VAD, e IA local (Faster-Whisper) totalmente offline. Interfaz Glassmorphism moderna (React + Tauri) con overlay dinámico (PIP) y atajos globales.",
     tech: ["Python", "React", "Tauri", "Faster-Whisper"],
-    status: "ACTIVO",
+    status: "PRACTICE",
     featured: true
   },
   {
     title: "Farmacia App",    description: "Aplicación web para encontrar farmacias disponibles en Chile, ver estadísticas y contactar farmacias de turno. Utiliza datos oficiales del Ministerio de Salud de Chile.",
     tech: ["React", "Tailwind CSS", "Vite"],
-    status: "ACTIVO",
+    status: "PRACTICE",
     demo: "https://farmacias-app-chile.vercel.app/",
     repo: "https://github.com/GnzaDev/Farmacias-APP-Chile"
   },
   {
-    title: "Tinkay",    description: "Sitio web de un centro de estética y kinesiología en Rancagua, con catálogo de servicios y precios. Backend y base de datos en Supabase.",
-    tech: ["Next.js", "Supabase", "Tailwind CSS"],
-    status: "PRIVATE",
-    demo: "https://tinkay.cl"
-  },
-  {
     title: "StreamBot Discord",    description: "Bot para Discord que permite gestionar y anunciar transmisiones en vivo de Twitch y YouTube en servidores de Discord. Incluye comandos personalizados y notificaciones automáticas.",
     tech: ["Node.js", "Discord.js", "JavaScript"],
-    status: "ACTIVO",
+    status: "PRACTICE",
     repo: "https://github.com/GnzaDev/StreamBotDiscord"
   },
   {
-    title: "KeysBot",    description: "Plataforma SaaS para que dueños de tiendas de licencias digitales (Windows, Office) configuren y gestionen su propio bot de WhatsApp sin tocar código. Dashboard con React y webhooks.",
+    title: "KeysBot",    description: "Plataforma SaaS para que dueños de tiendas de licencias digitales (Windows, Office) configuren y gestionen su propio bot de WhatsApp sin tocar código. Dashboard con React y webhooks. Proyecto de práctica.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "InsForge"],
     status: "PRIVATE"
   }

@@ -161,7 +161,7 @@ export const ProjectsSection = () => {
             <div className="work-copy">
               <div className="work-card-meta font-mono">
                 <span>{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
-                <span>{project.status === 'PRIVATE' ? <><LockKeyhole size={12} aria-hidden="true" /> Privado</> : project.status === 'ACADEMIC' ? 'Académico' : 'Activo'}</span>
+                <span>{project.status === 'PRIVATE' ? <><LockKeyhole size={12} aria-hidden="true" /> Privado</> : project.status === 'ACADEMIC' ? 'Académico' : project.status === 'PRODUCTION' ? 'En producción' : 'Práctica'}</span>
               </div>
               <div className="work-project-title"><Icon className="work-project-icon" strokeWidth={1.3} aria-hidden="true" /><h3 id={`project-title-${i}`} className="font-heading">{project.title}</h3></div>
               <p className="work-description">{project.description}</p>
