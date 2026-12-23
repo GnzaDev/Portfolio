@@ -10,7 +10,7 @@ export const personalInfo = {
   email: "bustamantegonzalo208@gmail.com",
   github: "https://github.com/GnzaDev",
   githubUsername: "@GnzaDev",
-  linkedin: "https://linkedin.com/in/gonzalo-bustamante",
+  linkedin: "https://www.linkedin.com/in/gonzalo-bustamante-ramos/",
   location: "Chile"
 };
 
@@ -232,7 +232,7 @@ export const testimonials = [
 // Redes sociales adicionales (opcional)
 export const socialLinks = {
   github: "https://github.com/GnzaDev",
-  linkedin: "https://linkedin.com/in/gonzalo-bustamante",
+  linkedin: "https://www.linkedin.com/in/gonzalo-bustamante-ramos/",
   twitter: "",
   portfolio: "https://portfolio.gnza.dev",
   blog: ""
