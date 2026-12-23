@@ -24,7 +24,7 @@ Abierto a nuevas oportunidades y desafíos.`,
 export const stats = [
   { label: "PROYECTOS", value: "7+ EN PRODUCCIÓN" },
   { label: "STACK", value: "REACT/NEXT.JS" },
-  { label: "FRONTEND", value: "3+ AÑOS" },
+  { label: "FRONTEND", value: "DESDE 2024" },
   { label: "UBICACIÓN", value: "CHILE" }
 ];
 
@@ -43,7 +43,7 @@ export const skills = [
   },
   {
     category: "Herramientas",
-    skills: ["Git/GitHub", "Vercel", "Cloudflare Workers", "Stripe/Mercado Pago", "Figma"]
+    skills: ["Git/GitHub", "Vercel", "Cloudflare Workers", "Stripe", "Figma"]
   }
 ];
 
@@ -137,7 +137,6 @@ export const projects = [
     title: "Tinkay",    description: "Sitio web de un centro de estética y kinesiología en Rancagua, con catálogo de servicios y precios. Backend y base de datos en Supabase.",
     tech: ["Next.js", "Supabase", "Tailwind CSS"],
     status: "PRIVATE",
-    repo: "https://github.com/GnzaDev/tinkay-mercadopago",
     demo: "https://tinkay.cl"
   },
   {
