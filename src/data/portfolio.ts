@@ -43,7 +43,7 @@ export const skills = [
   },
   {
     category: "Herramientas",
-    skills: ["Git/GitHub", "Vercel", "Cloudflare Workers", "Stripe", "Figma"]
+    skills: ["Git/GitHub", "Vercel", "Cloudflare Workers", "Figma"]
   }
 ];
 
@@ -146,8 +146,8 @@ export const projects = [
     repo: "https://github.com/GnzaDev/StreamBotDiscord"
   },
   {
-    title: "KeysBot",    description: "Plataforma SaaS para que dueños de tiendas de licencias digitales (Windows, Office) configuren y gestionen su propio bot de WhatsApp sin tocar código. Dashboard con React, webhooks y pagos integrados.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "InsForge", "Stripe"],
+    title: "KeysBot",    description: "Plataforma SaaS para que dueños de tiendas de licencias digitales (Windows, Office) configuren y gestionen su propio bot de WhatsApp sin tocar código. Dashboard con React y webhooks.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "InsForge"],
     status: "PRIVATE"
   }
 ];
