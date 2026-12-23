@@ -13,7 +13,8 @@ interface TimelineEntry {
   body: React.ReactNode;
 }
 
-const startYear = (period: string) => period.match(/\d{4}/)?.[0] ?? period;
+// The most recent year of the period: when a degree or job ended, or when an ongoing one started.
+const latestYear = (period: string) => period.match(/\d{4}/g)?.pop() ?? period;
 
 const workEntries: TimelineEntry[] = experience.map(exp => ({
   period: exp.period,
@@ -61,7 +62,7 @@ const TimelineGroup = ({ entries, variant, ...header }: GroupHeaderProps & { ent
     {entries.map(entry => (
       <article key={entry.title} className="timeline-entry">
         <span className="timeline-dot" aria-hidden="true" />
-        <span className="timeline-year font-heading" aria-hidden="true">{startYear(entry.period)}</span>
+        <span className="timeline-year font-heading" aria-hidden="true">{latestYear(entry.period)}</span>
         <div className="timeline-content">
           <p className="timeline-period font-mono">{entry.period}</p>
           <h4 className="timeline-title font-heading">{entry.title}</h4>

@@ -23,12 +23,6 @@ Abierto a nuevas oportunidades y desafíos.`,
 };
 
 
-export const stats = [
-  { label: "PROYECTOS", value: "3 EN PRODUCCIÓN" },
-  { label: "STACK", value: "REACT/NEXT.JS" },
-  { label: "UBICACIÓN", value: "CHILE" }
-];
-
 export const skills = [
   {
     category: "Front-End",
@@ -126,7 +120,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "Groq AI", "Framer Motion"],
     status: "PRODUCTION",
     demo: "https://dimepiola.com",
-    shot: { name: "dimepiola", layout: "tilt" }
+    shot: { name: "dimepiola", layout: "fan" }
   },
   {
     title: "Tinkay",    description: "Sitio web de un centro de estética y kinesiología en Rancagua, con catálogo de servicios y precios. Backend y base de datos en Supabase.",
@@ -167,6 +161,14 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "InsForge"],
     status: "PRIVATE"
   }
+];
+
+const inProduction = projects.filter(project => project.status === "PRODUCTION").length;
+
+export const stats = [
+  { label: "PROYECTOS", value: `${inProduction} DE ${projects.length} EN PRODUCCIÓN` },
+  { label: "STACK", value: "REACT/NEXT.JS" },
+  { label: "UBICACIÓN", value: "CHILE" }
 ];
 
 // Actualmente aprendiendo
